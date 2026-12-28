@@ -4,7 +4,7 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-本页同步自[项目提交 20e310ff](https://github.com/DayuCampus/dayu-campus/commit/20e310ff857af512276bda6ee7b2646d800f6c8b)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 aee21e84](https://github.com/DayuCampus/dayu-campus/commit/aee21e84e0522a4b31c01909fda46e22a300759c)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -453,6 +453,8 @@ git status -sb
 | 漫游已经更新 | 构建、签名并部署了对应页面。检查 `docs/channel.json`、实际显示的版本、离线重开和更新路径 |
 | 下载包已经更新 | 对照 Release 标签、文件名、大小和 SHA-256。抽查解压、导入或播放。保留可用的上一版 |
 | 仅合入了源码 | 明确说明尚未更新的正式入口，交付本地成品或预览路径，按[发布说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#维护发布)继续 |
+
+**网页加载与离线文件。** 修改签收、加载相册或版本切换时，按[网页入口发布说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#更新网页入口)一起生成标准版、轻量版和缓存脚本。用 `npm run test:mobile` 模拟断线、重试和切换。在 `docs/index.html` 测网络签收，在 `docs/dayu-campus.html` 测断网重开。核验发行包时，后者应和同版单文件下载一致。
 
 **发布边界。** 网站使用 `main` 下的 `docs/`。`source/` 的修改进入主线后，需要走相应构建步骤才会进入发布网页。签名和发布只在已授权的维护环境进行。校友寄语的审核、签名版漫游更新、共创页说明和模型包更新是不同的操作，按本次影响选择。正式发布可执行下方只读核对。读取 Pages 设置可能需要管理权限。
 

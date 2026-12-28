@@ -1,0 +1,376 @@
+{
+  "schema": "dayu.rooms.1",
+  "rows": [
+    {
+      "id": "B101",
+      "year": "2019 级 · 分班图",
+      "usage": "19班（体艺班）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B102",
+      "year": "2019 级 · 分班图",
+      "usage": "18班（理科）",
+      "detail": "图上的后半句没有显示完整。",
+      "guess": true
+    },
+    {
+      "id": "B103",
+      "year": "2019 级 · 2022 届",
+      "usage": "穿堂",
+      "detail": "平时空着，有时摆报纸、展柜或选科宣传资料。",
+      "guess": false
+    },
+    {
+      "id": "B104",
+      "year": "2019 级 · 分班图",
+      "usage": "办公室和17班",
+      "detail": "图中同时写了这两项，怎样分隔记不清了。",
+      "guess": true
+    },
+    {
+      "id": "B105",
+      "year": "2019 级 · 分班图",
+      "usage": "16班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B201",
+      "year": "2019 级 · 分班图",
+      "usage": "3班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B202",
+      "year": "2019 年入学",
+      "usage": "高一2班",
+      "detail": "刚入学时的教室。",
+      "guess": false
+    },
+    {
+      "id": "B202",
+      "year": "2019 级 · 分班图",
+      "usage": "2班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B203",
+      "year": "2019 级 · 分班图",
+      "usage": "办公室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B204",
+      "year": "2019 级 · 分班图",
+      "usage": "逆天1班",
+      "detail": "校友在图中使用的班级昵称。",
+      "guess": false
+    },
+    {
+      "id": "B205",
+      "year": "2019 级 · 分班图",
+      "usage": "逆天0班",
+      "detail": "校友在图中使用的班级昵称。",
+      "guess": false
+    },
+    {
+      "id": "B301",
+      "year": "2019 级 · 分班图",
+      "usage": "7班（文科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B302",
+      "year": "2019 级 · 分班图",
+      "usage": "6班（文科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B303",
+      "year": "2019 级 · 分班图",
+      "usage": "办公室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B304",
+      "year": "2019 级 · 分班图",
+      "usage": "5班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B305",
+      "year": "2019 级 · 分班图",
+      "usage": "4班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B401",
+      "year": "2019 级 · 分班图",
+      "usage": "12班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B402",
+      "year": "2019 级 · 分班图",
+      "usage": "11班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B403",
+      "year": "2019 级 · 分班图",
+      "usage": "10班（文科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B404",
+      "year": "2019 级 · 分班图",
+      "usage": "9班（文科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B405",
+      "year": "2019 级 · 分班图",
+      "usage": "8班（文科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B502",
+      "year": "2019 级 · 分班图",
+      "usage": "13班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B503",
+      "year": "2019 级 · 分班图",
+      "usage": "14班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "B504",
+      "year": "2019 级 · 分班图",
+      "usage": "15班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C101",
+      "year": "2019 级 · 分班图",
+      "usage": "阅览室",
+      "detail": "一楼中段。",
+      "guess": false
+    },
+    {
+      "id": "C201",
+      "year": "2019 级 · 分班图",
+      "usage": "11班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C202",
+      "year": "2019 级 · 分班图",
+      "usage": "12班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C203",
+      "year": "2019 级 · 分班图",
+      "usage": "13班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C204",
+      "year": "2019 级 · 分班图",
+      "usage": "14班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C205",
+      "year": "2019 级 · 分班图",
+      "usage": "15班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C206",
+      "year": "2019 级 · 分班图",
+      "usage": "数学办公室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C301",
+      "year": "2019 级 · 分班图",
+      "usage": "逆天0班",
+      "detail": "校友在图中使用的班级昵称。",
+      "guess": false
+    },
+    {
+      "id": "C302",
+      "year": "2019 级 · 分班图",
+      "usage": "逆天1班",
+      "detail": "校友在图中使用的班级昵称。",
+      "guess": false
+    },
+    {
+      "id": "C303",
+      "year": "2019 级 · 分班图",
+      "usage": "2班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C304",
+      "year": "2019 级 · 分班图",
+      "usage": "3班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C305",
+      "year": "2019 级 · 分班图",
+      "usage": "4班（理科）",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C306",
+      "year": "2019 级 · 分班图",
+      "usage": "理综办公室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C406",
+      "year": "2019 级 · 分班图",
+      "usage": "文综办公室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "C504",
+      "year": "2022 或 2023 年",
+      "usage": "教室",
+      "detail": "记得黑板和 C505 的黑板隔着同一面墙。可能是高三复读班用过，年份记不准了。",
+      "guess": false
+    },
+    {
+      "id": "C601",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "偶尔用来考试。",
+      "guess": false
+    },
+    {
+      "id": "C602",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "偶尔用来考试。",
+      "guess": false
+    },
+    {
+      "id": "C603",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "偶尔用来考试。",
+      "guess": false
+    },
+    {
+      "id": "C604",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "偶尔用来考试。",
+      "guess": false
+    },
+    {
+      "id": "C605",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "偶尔用来考试。",
+      "guess": false
+    },
+    {
+      "id": "C606",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "偶尔用来考试。",
+      "guess": false
+    },
+    {
+      "id": "E302",
+      "year": "2019 级 · 2022 届",
+      "usage": "实验室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "E303",
+      "year": "2019 级 · 2022 届",
+      "usage": "实验室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "F103",
+      "year": "2019 级 · 2022 届",
+      "usage": "平时空着",
+      "detail": "里面放着一些机器。",
+      "guess": false
+    },
+    {
+      "id": "F104",
+      "year": "2019 级 · 2022 届",
+      "usage": "打印室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "F105",
+      "year": "2019 级 · 2022 届",
+      "usage": "档案室、仓库",
+      "detail": "来这里领教科书。",
+      "guess": false
+    },
+    {
+      "id": "F204",
+      "year": "2019 级 · 2022 届",
+      "usage": "团委学生会",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "F205",
+      "year": "2019 级 · 2022 届",
+      "usage": "团委办公室",
+      "detail": "",
+      "guess": false
+    },
+    {
+      "id": "G103",
+      "year": "2019 级 · 2022 届",
+      "usage": "领录取通知书",
+      "detail": "记得在这里领通知书，想不起当时的科室名。",
+      "guess": false
+    }
+  ]
+}

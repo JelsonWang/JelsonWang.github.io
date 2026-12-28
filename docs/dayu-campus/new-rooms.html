@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN" data-default="XA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#124c42">
+<meta name="referrer" content="no-referrer">
+<title>大余中学 · 新校区房间标注</title>
+<style>:root{--pine:#155449;--link:#1c604e;--brick:#aa4d32;--sand:#e0c698;--cream:#f4f2e9;--ink:#16372f;--dim:#4f6860;--line:#bdcbc3;--song:"STZhongsong","Source Han Serif SC","Songti SC","SimSun",serif}
+*{box-sizing:border-box}
+html{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:#dddcd6;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,p,h1,h2,h3{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+a{color:var(--pine)}
+button{border:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf8338;outline-offset:2px}
+[hidden]{display:none!important}
+.tone1,.tone4{--link:#2b5670;--pine:#204b62;--pale:#e3edf3}
+.tone2,.tone5{--link:#85502b;--pine:#7d4229;--pale:#f8eddf}
+.tone3{--link:#365079;--pine:#24436b;--pale:#e3eaf6}
+.summary,.plate{position:relative;background:#f5f3eb}
+.summary{width:1120px;padding:40px 44px 34px}
+.sumHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px 24px;border-bottom:3px solid #216252}
+.cap{font-size:21px;letter-spacing:.18em;color:var(--brick);font-weight:700}
+h1{font-size:57px;line-height:1.38;letter-spacing:.025em;font-family:var(--song);font-weight:800}
+.sumHead p{font-size:23px;color:var(--dim);font-weight:600}
+.qr{display:flex;flex-direction:column;align-items:center;flex-shrink:0;gap:2px}
+.qr svg{width:134px;height:134px;display:block}
+.qr span{font-size:17px;color:var(--link);font-weight:700;letter-spacing:.08em}
+.compact{padding:18px 0 12px}
+.compact+.compact{border-top:1.8px solid #b3bfb9;margin-top:12px}
+.titleRow,.pageTop,.plateBottom{display:flex;align-items:center}
+.titleRow{gap:17px;margin-bottom:14px}
+.titleBlock{flex:1}
+.titleBlock p{font-size:20px;line-height:1.57;color:var(--dim);font-weight:500}
+.titleBlock h2{font-size:37px;letter-spacing:.055em;line-height:1.28;color:var(--pine)}
+.facade{height:77px;width:180px;color:var(--link)}
+.code{font-size:42px;font-weight:800;line-height:1;text-align:center;color:#fff;background:var(--pine);min-width:79px;height:72px;padding:0 10px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.gridRows{display:flex;flex-direction:column;gap:6px}
+.floor{display:flex;gap:6px;min-height:58px}
+.level{display:flex;align-items:center;justify-content:center;gap:2px;width:63px;flex-shrink:0;font-size:27px;color:#436158;font-weight:800;font-family:Arial,sans-serif}
+.level small{font-size:.6em}
+.unit,.stair,.gap{border-radius:4px;min-width:0;display:flex;align-items:center;justify-content:center;padding:0}
+.unit{border:2px solid var(--link);background:#fffefa;color:var(--pine);flex-direction:column;line-height:1.14}
+.unit.loose{border:2px dashed #69817b}
+.unit strong{font-size:28px;letter-spacing:.015em;font-family:Arial,sans-serif;font-weight:700}
+.stair{background:#e3e6df;gap:2px;flex-direction:column;color:#536b62}
+.stair svg{width:19px;stroke:currentColor;stroke-width:2.7;fill:none}
+.stair span{font-size:14px;letter-spacing:-.03em;line-height:1.25}
+.gap{background:repeating-linear-gradient(-45deg,transparent 0 8px,#d7dbd2 8.5px 10px);border:1px solid #d0d5ce}
+.unit.common{background:var(--pale,#e2eee7)}
+.unit small{font-size:16px;font-weight:650}
+.unit.aux strong{font-size:19px}
+.summary footer{border-top:2px solid #98ada3;margin-top:17px;padding:21px 0 3px;font-size:21px;line-height:1.56}
+.summary footer b{font-size:26px;color:var(--brick)}
+.summary footer small{font-size:17px;color:var(--dim)}
+.plate{background:#fffef9;width:1120px;height:791px;padding:27px 41px 21px;display:flex;flex-direction:column;break-inside:avoid;break-after:page;overflow:hidden}
+.plate:last-child{break-after:auto}
+.pageTop{justify-content:space-between;border-top:4px solid var(--pine);padding:9px 0;font-size:15px;color:var(--link);letter-spacing:.09em}
+.plate .titleRow{gap:14px;margin:2px 0 10px}
+.plate .titleBlock h2{font-family:var(--song);font-size:39px;line-height:1.36}
+.plate .titleBlock p{font-size:17px}
+.plate .facade{width:191px;height:81px}
+.plate .code{background:var(--pine);height:68px;font-size:39px}
+.strip{display:flex;gap:4px;margin:0 0 7px;justify-content:space-between}
+.strip a{text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;flex:1 0 auto;background:#f0f1ed;color:var(--dim);padding:6px 8px;border-radius:4px;text-align:center}
+.strip a b{font-family:Arial,sans-serif;font-size:16px;margin-right:8px}
+.strip a.here{background:var(--pine);color:#fff}
+.direction{display:flex;align-items:center;justify-content:space-between;padding:5px 1px 9px 62px;color:var(--dim);font-size:15px}
+.direction b{font-size:15px}
+.plate .gridRows{flex:1;max-height:383px}
+.plate .floor{flex:1;min-height:0;max-height:134px}
+.plate .unit{justify-content:flex-start;align-items:flex-start;padding:6px 9px;position:relative}
+.plate .unit strong{font-size:20px}
+.plate .unit.aux strong{font-size:16px}
+.plate .unit small{font-size:14px}
+.plate .level{width:53px;font-size:24px}
+.plate .notes{margin-top:12px;font-size:15px;color:var(--dim);line-height:1.7;display:grid}
+.plate .notes strong{font-size:16px;color:var(--pine)}
+.plateBottom{border-top:1px solid #b6c4ba;justify-content:space-between;margin-top:auto;min-height:115px;padding-top:10px}
+.plateBottom .qr svg{width:92px;height:92px}
+.plateBottom .qr span{font-size:12px}
+.plateBottom b{font-size:19px;color:var(--brick)}
+.plateBottom p{font-size:16px;margin:5px 0}
+.plateBottom small{font-size:14px;color:var(--dim)}
+.writeBlank{padding:0 0 8px;border-bottom:1.5px solid #627b70;margin-right:8px;color:var(--dim);font-size:16px}
+@page{size:297mm 210mm;margin:0}
+@media print{html{background:white}.plate{width:296.4mm;height:209.4mm}.strip a{text-decoration:none}}
+
+.front,.positionMap{display:block;width:100%;height:auto;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+.illustrated{padding:33px 28px 23px;background:#f5f2e8}
+.illustrated .sumHead{padding:0 10px 18px;border-bottom:none}
+.illustrated h1{font-size:52px}
+.illustrated .sumHead p{font-size:22px}
+.illustrated article{margin:0 0 15px;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px #2c51391b}
+.illustrated footer{padding:16px 11px 2px}
+.illustratedSheet{display:block;padding:26px 35px 21px}
+.illustratedSheet .pageTop{margin-bottom:5px}
+.illustratedSheet .front{border-radius:7px}
+.sheetInfo{display:grid;grid-template-columns:52% 1fr 11%;gap:14px;align-items:center;padding-top:15px;color:#2d5149}
+.sheetInfo b{font-size:15px;display:block;margin:0 0 5px;color:#9c452a}
+.sheetInfo p{font-size:13px;line-height:1.5}
+.sheetInfo strong{font-size:13px;color:#173e35;display:block;margin:8px 0 2px}
+.sheetInfo .qr svg{width:104px;height:104px}
+.sheetInfo .qr span{font-size:13px}
+
+html{background:#f2f1e9;font-size:15px;color:#1a3f36}
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{background:#104a40;color:#f9f6e9}
+header>div,main,.dock>div{margin:auto;max-width:1060px;padding:0 26px}
+header>div,.row,.intro,.switch,.dock>div,.actions,.exportRow,.mark{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{height:65px}
+.mark{color:inherit;text-decoration:none;letter-spacing:.08em}
+.mark b{font:800 23px var(--song)}
+.mark span{font-size:13px;color:#e2cca0}
+.mark svg{width:35px;fill:none;stroke:#ead7a9;stroke-width:1.45;stroke-linecap:round}
+button,a,select,input,textarea{touch-action:manipulation}
+button,select{border-radius:9px;padding:10px 15px;font-weight:650;background:transparent}
+button{white-space:nowrap}
+button:hover:not(.unit,.accent,[aria-pressed=true]){background:#60766f19}
+button.accent{background:#124e43;color:#fff}
+button:disabled{opacity:.38;pointer-events:none}
+button.light{background:#e4ede5;color:#145445}
+button.close{font-size:24px;padding:3px 11px}
+header button{color:#f8f1e0;font-size:14px;border:1px solid #fff5}
+.intro{padding:30px 3px 24px}
+.eyebrow{color:#a44c32;font-weight:700;font-size:13px;letter-spacing:.12em}
+.intro h1{font-size:clamp(29px,4.2vw,43px);letter-spacing:.02em;margin:3px 0}
+.intro p:not(.eyebrow),dialog p,details p,#notice{font-size:14px;line-height:1.7;color:#50615a}
+#locate{width:250px}
+#locate label{display:block;margin-bottom:6px;font-size:13px;font-weight:700}
+#locate div{display:flex;align-items:stretch;gap:7px}
+input,select,textarea{max-width:100%;min-width:0;background:#fffffb;border:1px solid #c1cdc3;padding:11px;border-radius:9px;line-height:1.4}
+input,textarea{width:100%;font-size:16px;display:block}
+select{width:100%;font-size:15px}
+.board{background:#fffefa;border:1px solid #d5dbcf;border-radius:21px;box-shadow:0 5px 14px #1a473509;padding:22px 28px}
+#sites{display:flex;border-radius:11px;background:#f0f1ea;padding:4px}
+#sites button[aria-pressed=true]{background:#155449;color:white}
+.select{width:min(56%,360px)}
+#paper{margin-top:15px}
+#paper .titleRow{margin-bottom:11px}
+#paper .code{height:57px;min-width:59px;font-size:33px}
+#paper .titleBlock h2{font-size:29px}
+#paper .titleBlock p{font-size:15px}
+#paper .facade{height:69px}
+.strip{overflow:auto}
+.strip a{font-size:14px}
+.direction{font-size:14px;padding:8px 2px 10px 52px}
+.direction b{font-size:14px}
+.roll{overflow:auto}
+#paper .level{font-size:21px;width:46px}
+#paper .floor{min-height:56px}
+#paper .unit{position:relative;transition:background-color .15s;padding:0}
+#paper .unit:hover{background:#eef3ec}
+#paper .unit.done{background:var(--pine);color:#fff}
+#paper .unit.done small{display:none}
+#paper .unit strong{font-size:clamp(16px,2.4vw,22px)}
+#paper .aux strong{font-size:16px}
+#paper .unit small,.fill{font-size:13px}
+#paper .fill{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cardText{font-size:14px;line-height:1.65;margin-top:12px;color:var(--pine)}
+.legend{font-size:13px;color:var(--dim);line-height:1.55;margin-top:3px}
+.actions,.exportRow{justify-content:flex-start;flex-wrap:wrap;gap:6px;font-size:14px;margin-top:14px}
+#figure{margin-left:auto;color:var(--dim);font-size:13px}
+details{margin:18px 2px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details p{margin:8px 0 0;max-width:80ch}
+#own{padding:17px 0 0;border-top:1px solid #cbd1c7}
+#own h2,dialog h2{font-size:22px;margin-bottom:5px}
+#ownCount,.chip{color:var(--brick)}
+.record{margin:9px 0;background:#fffefb;border-radius:10px;display:flex;align-items:center;gap:12px;padding:10px 14px;overflow-wrap:anywhere;width:100%;text-align:left;white-space:normal}
+.record b{color:var(--pine);font:700 17px Arial}
+.record span{flex:1}
+.record i{color:var(--brick);font-size:13px;font-style:normal}
+.exportRow button{border:1px solid #19533f38;color:#275a4f;font-size:13px}
+.noteBottom{font-size:12px;color:var(--dim);margin:24px 0}
+.dock{position:fixed;bottom:0;left:0;right:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:#fffef9f7;backdrop-filter:blur(18px);border-top:1px solid #d2d9cf;z-index:2}
+.dock>div>div{flex:1;display:grid;gap:2px}
+.dock span{font-size:12px;color:var(--dim)}
+.dock button{padding:13px 24px}
+dialog{width:min(94vw,486px);border:none;border-radius:19px;padding:24px;background:#fffef8;color:var(--ink);max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#10282379}
+dialog input,dialog textarea{margin-top:5px;font-weight:400}
+dialog label{display:block;font-size:14px;font-weight:650;margin-top:13px}
+dialog textarea{resize:vertical}
+.guess{display:flex;align-items:center;gap:7px}
+.guess input{display:inline;width:19px;height:19px;accent-color:var(--pine);margin:0}
+.chip{font:bold 25px Arial}
+#editorError{color:#9b3426}
+.row.end{justify-content:flex-end;margin-top:15px}
+.row.wrap{flex-wrap:wrap;gap:6px}
+#remove{margin-right:auto;color:#a54734;padding:10px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);background:#173e35;color:white;border-radius:12px;max-width:92vw;bottom:94px;padding:12px 16px;z-index:7;width:max-content;font-size:14px;box-shadow:0 9px 25px #1233}
+#merge{width:min(94vw,660px)}
+#paste,#stats{margin:12px 0}
+#merged{font-size:13px;max-height:30vh;overflow:auto}
+#merged p{background:#edf1eb;padding:5px;margin:0 0 5px;overflow-wrap:anywhere}
+#merged p.diff{background:#fae6d6}
+@media(max-width:700px){
+ header>div,main,.dock>div{padding:0 12px}
+ header>div{height:54px}
+ .mark{gap:7px}.mark b{font-size:19px}.mark svg{width:29px}.mark span{font-size:11px}
+ header button{padding:8px 11px;font-size:12px}
+ .intro{display:block;padding:20px 4px 15px}
+ .intro h1{font-size:clamp(23px,7vw,34px)}
+ .intro p:not(.eyebrow){font-size:13px}
+ #locate{width:100%;margin-top:10px;display:flex;align-items:center;gap:10px}
+ #locate div{flex:1}#locate label{margin-bottom:0}#locate input{padding:6px 10px}#locate button{padding:6px 13px;font-size:13px}
+ .board{margin:0 -6px;border-radius:13px;padding:11px 9px}
+ #sites button,select{padding:8px;font-size:13px}
+ .select{flex:1;min-width:0}
+ #paper{margin-top:10px}
+ #paper .titleRow{gap:8px;margin:5px 0 10px}
+ #paper .code{height:42px;min-width:43px;font-size:23px;border-radius:6px}
+ #paper .titleBlock h2{font-size:20px;letter-spacing:0}
+ #paper .titleBlock p{font-size:11px}
+ #paper .facade{display:none}
+ .strip{gap:3px;padding:0 0 3px;margin:0}
+ .strip a,.strip a b{font-size:12px}
+ .strip a{padding:8px 4px}
+ .strip a b{margin-right:4px}
+ .direction{padding:6px 0;font-size:11px}.direction b{font-size:11px}
+ .gridRows,.floor{gap:3px}
+ #paper .floor{min-height:47px}
+ #paper .level{width:18px;font-size:13px;gap:0}
+ #paper .unit,#paper .unit.loose{border-width:1.4px}
+ #paper .unit strong{font-size:clamp(11px,3.1vw,16px);letter-spacing:0}
+ #paper .unit.aux strong{font-size:clamp(8px,2.34vw,13px)}
+ #paper .unit small,#paper .fill{font-size:10px}
+ #paper .stair svg{width:11px}
+ .stair span{font-size:9px;line-height:1.07;max-width:1em;white-space:normal}
+ .cardText{font-size:12px;margin-top:10px}
+ .legend{font-size:11px}
+ .actions{font-size:12px;margin-top:9px}
+ .actions button,.exportRow button{padding:9px 8px}
+ .exportRow button{font-size:12px}
+ #figure{font-size:11px}
+ .dock button{padding:12px 14px;font-size:14px}
+ .dock b{font-size:14px}.dock span{font-size:11px}
+ .dock>div{gap:3px}
+ dialog{padding:18px}
+ .row.wrap button{font-size:13px;padding:10px}
+}
+#paper.big .gridRows{min-width:800px}
+#paper.big .unit strong{font-size:19px}
+#paper.big .floor{min-height:65px}
+#paper.big .level{width:40px}
+@media(max-width:370px){
+ #paper .level{width:12px}#paper .level small{display:none}
+ .gridRows,.floor{gap:2px}
+ #paper .unit.aux strong{font-size:8px}
+ #paper .unit strong{font-size:10px}
+ #figure{display:none}.mark span{display:none}
+}
+
+#paper .front{border:1px solid #c6d3c9;border-radius:10px;display:block;width:100%;background:#e5eee7}
+#paper.big .front{min-width:1110px}
+.frontCell{outline:none;cursor:pointer;touch-action:manipulation}
+.frontCell:hover .plaque,.frontCell:focus-visible .plaque{fill:#ffe8a8;stroke:#99412d}
+.frontCell.done .plaque{fill:#99452f;stroke:#fff4d2}
+.frontCell.done text{fill:#fff}
+#paper.noNumbers .numberPlate{display:none}
+.locatorBtn:hover rect{stroke:#954526;stroke-width:3px}
+.landmarks,.bottomInfo{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.landmarks{margin:13px 2px 10px;font-size:14px}
+.landmarks span{color:var(--dim)}
+.bottomInfo{margin:12px 0 0;gap:25px}
+.bottomInfo .cardText{margin:0 0 5px}
+.whereMap{width:45%;flex-shrink:0}
+.whereMap b{display:block;font-size:12px;margin-bottom:5px;color:var(--dim)}
+.positionMap{border-radius:9px}
+@media(max-width:700px){
+ .bottomInfo{display:block}
+ .whereMap{width:100%;margin-top:10px}
+ .landmarks{font-size:12px;gap:2px;margin:9px 0 6px}
+ .landmarks span{font-size:10px}
+ #paper:not(.big) .frontCell:not(.done) .plaque{stroke-width:3.8px}
+ #paper .front{border-radius:6px}
+ #paper.big .front{min-width:870px}
+ .actions button{padding:10px 6px}
+ #figure{font-size:12px}
+ #paper .strip a{padding:8px 6px}
+}
+@media(max-width:515px){.landmarks span{display:none}.whereMap b{font-size:11px}#figure{display:none}.actions button{font-size:12px}}
+
+#sheetLinks{font-size:13px;color:#6c776f;display:flex;gap:5px 15px;flex-wrap:wrap;border-top:1px solid #d8e0d5;padding-top:12px;margin-top:12px;line-height:1.9}
+#sheetLinks a{color:#104d40;text-underline-offset:3px}
+#sheetLinks[hidden],#drawYear[hidden],#backMine[hidden]{display:none}
+#drawYear{width:auto;max-width:130px;padding:7px 8px;font-size:13px}
+#picture{width:min(94vw,820px)}
+#picture img{margin:13px auto;width:100%;display:block;user-select:auto;-webkit-touch-callout:default}
+#savePic{display:inline-block;border-radius:9px;background:#124e43;color:#fff;padding:12px 20px;text-decoration:none}
+#backMine{color:#9b482d}
+#merge .row.end{flex-wrap:wrap}
+
+#alumni[aria-pressed=true]{color:#fff;background:#91422d;border-color:#91422d}
+#alumniIntro,#theirWords{padding:11px 14px;border-left:3px solid #b77848;margin:10px 0;background:#fbf3e3;color:#663722;font-size:14px;line-height:1.6;border-radius:4px}
+#theirWords{white-space:pre-wrap}
+#alumniIntro span{color:#705d4f}
+</style>
+</head>
+<body>
+<header><div><a class="mark" href="#A"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 28V12L21 5l17 7v16M9 27V16h24v11M14 19v7m7-7v10m7-10v7M4 31q8-3 17 3 9-6 17-3M6 36q7-2 15 2 8-4 15-2"/></svg><b>大余中学</b><span>校友共绘</span></a><button id="responses">整理回复</button></div></header>
+<main>
+<div class="intro">
+ <div><p class="eyebrow">正面找楼　 /　房间编号图</p><h1>新校区，哪一间是你们班？</h1>
+ <p>先认楼的外形和左右地标，再点编号写下当年的班级或用途。</p></div>
+ <form id="locate"><label for="lookup">按编号找位置</label><div><input id="lookup" autocomplete="off" autocapitalize="characters" maxlength="18" placeholder="例如 XA303"><button class="accent">定位</button></div></form>
+</div>
+<section class="board">
+ <div class="switch"><div id="sites"><button data-site="old">老校区</button><button data-site="new">新校区</button></div><label class="select"><select id="which" aria-label="选择楼栋"></select></label></div>
+ <section id="alumniIntro" hidden><strong>2019 入学，2022 毕业</strong>　<span>点红色门牌看回忆。可以另写自己的记录，保存后回到个人图。</span></section><div id="paper"></div>
+ <div class="actions">
+  <button id="alumni" aria-pressed="false">看 2019 级回忆</button><button id="backMine" hidden>退出汇总图</button><button class="accent" id="saveView">保存标注图</button><select id="drawYear" aria-label="按年份看图" hidden></select>
+  <button class="light" id="extra">＋ 补一处没画的</button>
+  <button id="zoom">放大看图</button><button id="styleToggle">切到简表</button><button id="hideNo">隐藏编号</button>
+  <span id="figure"></span>
+ </div>
+<div id="sheetLinks" hidden></div></section>
+<details id="basis">
+<summary>图怎么读？编号和分间依据</summary>
+<p>老校区两排楼都按面向北的视角画，左西右东。看教学楼时站在主路上。看实验楼、图书馆和综合楼时，站在楼南侧的场地。旧图编号仍可搜索，补充时请写明当时的方位。</p>
+<p>A303 表示光华楼三层从西数第三格。字母标楼，第一位数字标楼层，最后两位标位置。它只用于在图上找位置，当年的门牌号、班级和考场号另填。楼梯图标只提示大致位置。</p>
+<p>老校区教学楼参考<a href="https://ygteacher.com/article/90db555a7907ebe15fe106047338a68a.html" target="_blank" rel="noreferrer">2024 年春季考点图</a>和<a href="https://www.bilibili.com/video/BV1mJ41157Eq/" target="_blank" rel="noreferrer">校园航拍</a>。老校区以高中迁校前的布局为主。不同年份有变化时，请加上学年，旧萤竹楼的记忆也可以单列。</p>
+<p>虚线只划分大致位置，含萤竹楼六层、主路南侧、生活区和新校区等。可补充真实房数、门的朝向、楼层变化或一间跨多格的情况。请勿填写个人姓名和住宿名单。</p>
+</details>
+<section id="own"><h2>我记得的地方 <span id="ownCount"></span></h2><p id="notice">内容只留在这台设备上。填完后请复制文字发回群里。</p><p><a id="joinRooms" href="https://jelsonwang.github.io/dayu-campus/join.html#add" target="_blank" rel="noopener noreferrer">把房间记忆交给共建组 ↗</a>　可导入标注文件，逐条选取。</p><div id="mine"></div></section>
+<div class="exportRow"><button id="json">导出标注文件</button><button id="saveTxt">保存文字</button><button id="importer">读回标注文件</button><input type="file" id="myFile" accept=".json" hidden></div>
+<div id="onLinks" class="exportRow" hidden><a href="print/old.pdf">老校区 14 页</a>　<a href="print/new.pdf">新校区 19 页</a>　<a href="print/campuses.pdf">两个校区共 33 页</a></div>
+<footer class="noteBottom">非官方校园复原项目　·　正面图　<a id="project" href="https://github.com/JelsonWang/dayu-campus" target="_blank" rel="noopener noreferrer">项目主页 ↗</a></footer>
+</main>
+<div class="dock"><div><div><b id="status">还没填</b><span>复制后发回群里</span></div><button id="review">看回复</button><button id="copy" class="accent">复制发群</button></div></div>
+<dialog id="edit">
+<form id="editor">
+ <div class="row"><span class="chip" id="editorCode"></span><button type="button" class="close" aria-label="关闭" data-close>×</button></div>
+ <h2 id="title"></h2><aside id="theirWords" hidden></aside><p id="sub"></p>
+ <label>哪年，或哪一届 <input name="year" maxlength="32" autocomplete="off" placeholder="如 2021 秋、2023 届，记不清可空着"></label>
+ <label>班级、用途或门牌 <input name="usage" maxlength="90" autocomplete="off" placeholder="高一（　）班、办公室、化学准备室……"></label>
+ <label>位置或分间的补充 <textarea name="detail" maxlength="220" placeholder="例如，这格其实有两间，西边是……东边是……"></textarea></label>
+ <label class="guess"><input type="checkbox" name="guess"> 这条记得不太准</label>
+ <p><a id="joinRoom" target="_blank" rel="noopener noreferrer">补充到共建页 ↗</a>　只带房间号，未保存的内容请先记下。</p>
+ <p class="error" id="editorError" role="alert"></p>
+ <div class="row end"><button id="remove" type="button">删除这条</button><button type="button" data-close>取消</button><button class="accent" type="submit">记下这一处</button></div>
+</form>
+</dialog>
+<dialog id="reply"><div class="row"><h2>发到群里的文字</h2><button class="close" data-close aria-label="关闭">×</button></div><p>只含你填写的条目，没有自动发送。也可以长按文字全选复制。</p><textarea id="out" readonly rows="9"></textarea><div class="row end"><button data-close>返回</button><button class="accent" id="copyAll">复制全部</button></div></dialog>
+<dialog id="merge"><div class="row"><h2>整理大家的回复</h2><button class="close" data-close aria-label="关闭">×</button></div>
+<p>粘贴群里复制的编号回复，或一次选择多个标注文件。不同年份和不同说法都会保留。关闭这个窗口前可导出汇总，刷新网页后此处清空。</p>
+<textarea id="paste" rows="5" placeholder="A303 ｜ 2021 秋 ｜ 当年班级或用途&#10;B502 ｜ 2020 届 ｜ 当年班级或用途"></textarea>
+<div class="row wrap"><button id="readBatch" class="light">选标注文件</button><button id="withMine" class="light">加入我的</button><button id="parse" class="accent">加入文字</button><input id="batch" type="file" multiple accept=".json,.txt" hidden></div>
+<div id="stats" role="status"></div><div id="merged"></div><div class="row end wrap"><button id="showBatch">在图上看</button><button id="mergedJson">汇总文件</button><button id="csv" class="accent">保存 CSV 表</button></div></dialog>
+<dialog id="picture"><div class="row"><h2>这张图可以发群了</h2><button class="close" data-close aria-label="关闭">×</button></div><p>只显示当前楼和所选年份。手机可以长按图片保存，发群前请检查你填写的内容。</p><img id="preview" alt="本栋正面和房间标注"><a id="savePic">下载原图</a></dialog>
+<div id="toast" role="status" hidden></div>
+<script>(()=>{var ge=(e,l,i)=>()=>{if(i)throw i[0];try{return e&&(l=e(e=0)),l}catch(n){throw i=[n],n}};var Jt=(e,l)=>()=>{try{return l||e((l={exports:{}}).exports,l),l.exports}catch(i){throw l=0,i}};function U(e,l,i="",n=Zt,t=!1){ft.push(Object.freeze({id:e,year:n,usage:l,detail:i,guess:t}))}function he(e,l){l.forEach((i,n)=>{i&&U(e+String(n+1),i,i.startsWith("逆天")?"校友在图中使用的班级昵称。":"",ce)})}var Zt,Dt,ce,Ot,ft,Ae,ct=ge(()=>{Zt="2019 级 · 2022 届",Dt="2019 年入学",ce="2019 级 · 分班图",Ot="2022 或 2023 年",ft=[];U("B101","19班（体艺班）","",ce);U("B102","18班（理科）","图上的后半句没有显示完整。",ce,!0);U("B103","穿堂","平时空着，有时摆报纸、展柜或选科宣传资料。");U("B104","办公室和17班","图中同时写了这两项，怎样分隔记不清了。",ce,!0);U("B105","16班（理科）","",ce);U("B202","高一2班","刚入学时的教室。",Dt);he("B20",["3班（理科）","2班（理科）","办公室","逆天1班","逆天0班"]);he("B30",["7班（文科）","6班（文科）","办公室","5班（理科）","4班（理科）"]);he("B40",["12班（理科）","11班（理科）","10班（文科）","9班（文科）","8班（文科）"]);he("B50",[null,"13班（理科）","14班（理科）","15班（理科）"]);U("C101","阅览室","一楼中段。",ce);he("C20",["11班（理科）","12班（理科）","13班（理科）","14班（理科）","15班（理科）","数学办公室"]);he("C30",["逆天0班","逆天1班","2班（理科）","3班（理科）","4班（理科）","理综办公室"]);U("C406","文综办公室","",ce);U("C504","教室","记得黑板和 C505 的黑板隔着同一面墙。可能是高三复读班用过，年份记不准了。",Ot);for(let e=1;e<=6;e++)U("C60"+e,"平时空着","偶尔用来考试。");for(let e of["E302","E303"])U(e,"实验室");U("F103","平时空着","里面放着一些机器。");U("F104","打印室");U("F105","档案室、仓库","来这里领教科书。");U("F204","团委学生会");U("F205","团委办公室");U("G103","领录取通知书","记得在这里领通知书，想不起当时的科室名。");Ae=Object.freeze(ft.sort((e,l)=>e.id.localeCompare(l.id)))});function Se(e){return pt[e-1]+"层"}function W(e,l,i,n,t,p,c={}){let j=e.startsWith("X")?"new":"old",S="ABCD".includes(e),b={code:e,name:l,site:j,where:t,note:p,levels:[],known:S,teaching:S||ie[3][1].includes(e),point:c.point||"",wing:c.wing||"",group:ie.findIndex(v=>v[1].includes(e))};for(let v=i;v>0;v--){let N=typeof n=="function"?n(v):Pe(n),y=0,K=N.map(M=>{if(M==="s")return{stair:++y,label:y===1?"西梯":"东梯",weight:.42};if(M==="-")return{gap:!0,weight:1};let{n:x,label:C="",weight:O=1,uncertain:F=!1}=typeof M=="object"?M:{n:M},E=e+v+ut(x),R=e==="C"&&(x===0||x===7),a=!S||F||e==="C"&&v===6&&!R,u=b.teaching&&!R&&!(e==="C"&&v===1)?x:e==="C"&&v===1&&!R?3:null;return{id:E,b:e,f:v,n:x,weight:O,label:C||(R?"卫生间":e==="B"&&v===1&&x===3?"穿堂":e==="C"&&v===1?"阅览室":""),loose:a,aux:R,slot:u}});b.levels.push({f:v,cells:K})}dt.push(b)}function Be(e){let l=String(e||"").normalize("NFKC").trim().toUpperCase().replace(/[\s-]/g,"");return Pt.get(l)||gt.get(l)}function ht(e){if(!e?.building)return"";let l=e.building,i=l.site;return l.code==="F"?i+"/code/"+e.id:l.wing&&e.slot?i+"/"+l.wing+"/"+e.f+"/"+e.slot:i+"/"+l.point}var ie,dt,ut,Pe,pt,le,Pt,gt,je=ge(()=>{ie=[["建桂街 · 教学楼","ABCD".split("")],["建桂街 · 主路南侧","EFGH".split("")],["建桂街 · 生活区及其他",["J","K","L","M","N","P"]],["新校区 · 教学楼",["XA","XB","XC","XD","XE","XF"]],["新校区 · 其他公共建筑",["XG","XH","XJ","XK","XL","XZ"]],["新校区 · 生活区",["XM","XN","XP","XQ","XR","XS","XT"]]],dt=[],ut=e=>String(e).padStart(2,"0"),Pe=(e,l=1)=>Array.from({length:e},(i,n)=>l+n),pt="一二三四五六七八九";W("A","光华楼",5,()=>[1,"s",2,3,4,"s",5],"最西端 · 楼后是篮球场，东邻丽泽楼","从西侧数，楼梯之间有三个编号。请把当年的门牌、办公室或班级写在对应格。",{wing:"guang",point:"guang"});W("B","丽泽楼",5,e=>[e===5?"-":1,2,"s",3,"s",4,e===5?"-":5],"西邻光华楼 · 穿堂北面是老樟树","一层正中是穿堂。五层只编中间三格，与楼下上下对齐，东西端不补房。",{wing:"li",point:"li"});W("C","萤竹楼",6,e=>[{n:0,label:"卫",weight:.66},"s",...e===1?[{n:1,weight:6}]:Pe(6),"s",{n:7,label:"卫",weight:.66}],"西邻丽泽楼 · 东侧走廊通往梅国楼","一层阅览室合编 C101。六层分隔请大家补充。两端“卫”按位置单列，也可说明改动。",{wing:"ying",point:"ying"});W("D","梅国楼",5,()=>[1,"s",2,3,"s",4],"靠东大门 · 西侧与萤竹楼相连","靠金球一端在图的右侧。办公室、教室、储物间都可以填，记不清的空着。",{wing:"mei",point:"mei"});W("E","第二实验楼",4,4,"主路南排最西侧 · 隔路对着光华楼","下三层参考考点示意图分段，顶层按外观分段。实验室、仪器室、准备间都可以补。",{point:"lab2"});W("F","图书馆",4,e=>[5,4,"s",e===1?{n:3,label:"通道旁"}:3,"s",2,1],"从南门面向图书馆，左手是水池、右手是小亭","左边是 05、04 两列。首层三道拱门之间可以横穿，楼梯在靠丽泽楼的内侧。请注明房间靠主路或南门。",{point:"library"});W("G","综合楼",5,5,"图书馆东侧 · 第一实验楼西侧","站在南侧广场，楼中间的宽长窗作参照。按大致位置填写，一间跨多格时请写出覆盖的编号。",{point:"general"});W("H","第一实验楼",4,e=>e===4?["-","-","-",4,5]:Pe(5),"主路南排靠东 · 面朝北，右手是升旗台和东大门","西段三层，东段四层。顶层暂分 H404、H405 两区。旧图 H401 至 H403 仍可查，请补充朝向和位置。",{point:"lab1"});W("J","食堂楼",5,4,"生活区东侧 · 楼后靠章水","按外观层次和方向分区。可补餐厅、窗口、楼梯、楼上用途，记得前后排时注明“靠河”或“靠教学楼”。",{point:"dining"});for(let[e,l,i,n,t]of[["K","中排","与东侧短楼平齐",6,4],["L","南排","靠教学楼，有浅色遮阳板",6,4],["M","沿河排","在中排与章水之间",6,4],["N","东段","靠食堂的短楼",4,4]])W(e,"宿舍 · "+l,t,n,"建桂街生活区 · "+i,e==="M"?"旧图把 M 放在南侧。对照卫星图后改在沿河一侧，四层为估计。请注明就读年份和相邻楼栋。":"航拍先按四层分区。楼名、房间数或层数都可以补充。请勿填写住户姓名。",{point:"dorm"});W("P","校门和附属空间",1,()=>[{n:1,label:"东大门"},{n:2,label:"南大门"},{n:3,label:"球场边"},{n:4,label:"食堂东"},{n:5,label:"车棚边"},{n:6,label:"其他"}],"建桂街 · 按地标找位置","本页按地标分区，不按东西排列。请写靠哪一面、离哪个门或拐角最近。",{point:"east"});for(let[e,l,i]of[["XA","萤竹楼 · 南楼","westclass"],["XB","萤竹楼 · 北楼","westclassN"],["XC","丽泽楼 · 南楼","eclass"],["XD","丽泽楼 · 北楼","eclassN"],["XE","梅国楼 · 南楼","emei"],["XF","梅国楼 · 北楼","emeiN"]])W(e,l,5,()=>["s",1,2,3,4,5,6,"s"],(e==="XA"||e==="XB"?"校前广场西侧教学区":e==="XC"||e==="XD"?"钟楼北面的教学区":"道源书院东侧教学区")+" · 先辨南北楼","楼层和每层六格取自漫游模型。真实分间尚待补充，南楼指同组中较靠大门的一排。",{point:i.replace(/N$/,""),wing:i});for(let[e,l,i,n,t,p]of[["XG","光华楼",4,6,"校前广场西侧","west"],["XH","东风楼",4,6,"校前广场东侧，旁边是钟楼","eastwing"],["XJ","办公楼",6,6,"芷宾楼，正对大门和校训石","office"],["XK","道源书院",2,3,"正厅和东西厢房分别补记","academy"],["XL","食堂",3,4,"圆弧立面一端可作参照","food"]])W(e,l,i,e==="XK"?c=>c===2?["-",2,"-"]:[{n:1,label:"西厢"},{n:2,label:"正厅"},{n:3,label:"东厢"}]:n,"新校区 · "+t,"按建筑外观划段。前后有两排时请注明靠哪一面，楼层、楼名及隔墙均可修正。",{point:p});for(let[e,l]of ie[5][1].entries())W(l,"生活区 · 第"+pt[e]+"排",e===0?6:7,6,"新校区 · 从靠教学区的一端向山里数第 "+(e+1)+" 排","排次和楼层沿用漫游模型，请补真实叫法及房间数量。按东西分段，勿填个人名单。",{point:"res"});W("XZ","其他公共空间",1,()=>["正大门","钟楼","看台","运动区","连廊","其他"].map((e,l)=>({n:l+1,label:e})),"新校区 · 按地标找位置","本页按地标分区，不按东西排列。可附具体楼层和参照物，补上遗漏的位置。",{point:"main"});le=ie.flatMap(([,e])=>e.map(l=>dt.find(i=>i.code===l))),Pt=new Map(le.flatMap(e=>e.levels.flatMap(l=>l.cells.filter(i=>i.id).map(i=>[i.id,{...i,building:e}])))),gt=new Map;for(let[e,l,i]of[["H",4,3],["K",5,6],["L",5,6],["N",5,4]])for(let n=1;n<=i;n++){let t=e+l+ut(n);gt.set(t,{id:t,b:e,f:l,n,label:"旧图位置",legacy:!0,loose:!0,building:le.find(p=>p.code===e)})}});function $(e){let l=qe(e),i=Be(l);if(i)return i;let n=l.match(/^([A-Z]{1,2}\d{3})([A-Z])$/);if(n&&Be(n[1]))return{...Be(n[1]),id:n[1]+n[2].toLowerCase(),part:n[2].toLowerCase()};let t=le.find(p=>p.code+"+"===l);return t?{id:t.code+"+",building:t,b:t.code,f:"",extra:!0}:null}function Ee(e){let l=$(e?.id);if(!l)return;let i={id:l.id,year:Ke(e.year,32),usage:Ke(e.usage,90),detail:Ke(e.detail,220),guess:e.guess===!0};if(i.usage||i.detail)return i}function ne(e){let l=new Map;for(let i of e){let n=Ee(i);n&&l.set(JSON.stringify(n),n)}return[...l.values()].sort((i,n)=>i.id.localeCompare(n.id,"en")||i.year.localeCompare(n.year,"zh"))}function He(e){let l=JSON.parse(e);if(!["dayu.rooms.1","dayu.responses.1"].includes(l?.schema)||!Array.isArray(l.rows)||l.rows.length>1e4)throw Error("不是本项目的标注文件");return ne(l.rows)}function Ue(e){return[e.id,Ge(e.year),Ge(e.usage),...e.detail?[Ge(e.detail)]:[],...e.guess?["记不准"]:[]].join(" ｜ ")}function Ie(e){let l=[],i=[];for(let n of e.trim().split(/\r?\n/)){let t=n.trim().replace(/｜/g,"|").replace(/^[Ａ-Ｚａ-ｚ０-９＋-]+/u,b=>b.normalize("NFKC"));if(!t||t.includes("大余中学 · 房间回忆")||/^【.*】$/.test(t))continue;let p=t.match(/^(?:[•*·-]\s*)?([A-Z]{1,2}(?:-?\d{3}[a-z]?|\+))\s*(?:[|:：,，;=\t\- ]\s*)?(.+)$/i);if(!p||!$(p[1])){i.push(t);continue}let c=p[2].split("|").map(b=>b.trim()).map(b=>b==="—"?"":b),j=c.at(-1)==="记不准"&&c.length>2;if(j&&c.pop(),c.length===1){let b=c[0].match(/^((?:20)?\d{2}[^,，、\t；;]{0,12})[,，、\t；;]\s*(.+)$/);b&&(c=b.slice(1))}if(c.length===1){let b=c[0].match(/^((?:20)?\d{2}(?:年|届|级|学年|秋|春)?(?:学期|秋|春)?)\s+(.+)$/);b?c=b.slice(1):c.unshift("")}let S=Ee({id:p[1],year:c[0],usage:c[1],detail:c.slice(2).join("、"),guess:j});S?l.push(S):i.push(t)}return{rows:ne(l),missing:i}}function $e(e){let l=new Map;for(let i of e){let n=i.id+"|"+i.year,t=l.get(n)||new Set;t.add(i.usage+"|"+i.detail),l.set(n,t)}return new Set([...l].filter(([i,n])=>n.size>1).map(([i])=>i))}function mt(e){let l=$e(e),i=[["编号","校区","楼栋","层","学年或届别","班级或用途","补充","记不准","同年多种说法","场景附近位置"]];for(let t of e){let p=$(t.id),c=p.building;i.push([t.id,c.site==="old"?"老校区":"新校区",c.name,p.f,t.year,t.usage,t.detail,t.guess?"是":"",l.has(t.id+"|"+t.year)?"是":"",p.extra||p.aux?"":ht(p)])}let n=t=>'"'+(/^[\s]*[=+@-]/.test(String(t))?"'":"")+String(t).replace(/"/g,'""')+'"';return"\uFEFF"+i.map(t=>t.map(n).join(",")).join(`\r
+`)}var Ke,qe,Ge,We=ge(()=>{je();Ke=(e,l)=>typeof e=="string"?e.replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,l):"",qe=e=>String(e).normalize("NFKC").toUpperCase().replace(/[\s-]/g,"");Ge=e=>e?.replace(/[|｜]/g,"、")||"—"});function Ye(e){let i=e.site==="old",[n,t,p,c,j,S,b,v]=Kt[e.code]||["山坡一侧","生活区西路","tree","生活区东路","往校门","wall",e.where,"生活区 · 按排次定位"],N=e.group===0?"站在主干道，面向楼":e.group===1?"站在楼南侧，面向北":e.code==="P"||e.code==="XZ"?"按地标找位置":e.code==="XK"?"站在院内，面向正厅":e.group===5?"从教学区一侧看":"从楼前看";return{left:n,detailL:t,iconL:p,right:c,detailR:j,iconR:S,clue:b,feature:v,stance:N,flip:!1,ls:"西",rs:"东",site:i}}function bt(e){let l=[],i=a=>l.push(a),n=(a,u,f,s,d,X=0,P="")=>{f>0&&s>0&&i('<rect x="'+a+'" y="'+u+'" width="'+f+'" height="'+s+'" rx="'+X+'" fill="'+d+'" '+P+"/>")},t=(a,u,f="none",s=0,d="")=>i('<path d="'+a+'" fill="'+u+'" stroke="'+f+'" stroke-width="'+s+'" '+d+"/>"),p=(a,u,f,s,d="none",X=0)=>i('<circle cx="'+a+'" cy="'+u+'" r="'+f+'" fill="'+s+'" stroke="'+d+'" stroke-width="'+X+'"/>'),c=(a,u,f,s,d)=>i('<ellipse cx="'+a+'" cy="'+u+'" rx="'+f+'" ry="'+s+'" fill="'+d+'"/>'),j=(a,u,f,s,d,X=2)=>t("M"+a+" "+u+"L"+f+" "+s,"none",d,X),S=(a,u,f,s,d="#144d43",X=700,P="")=>i('<text x="'+a+'" y="'+u+'" text-anchor="middle" font-size="'+s+'" font-weight="'+X+'" fill="'+d+'" '+P+">"+f+"</text>"),b=(a=0,u=0,f=1,s="")=>i('<g transform="translate('+a+" "+u+") scale("+f+')" '+s+">"),v=()=>i("</g>"),N=a=>"url(#"+e+a+")",y=(a,u,f,s)=>i('<linearGradient id="'+e+a+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+u+'"/><stop offset="'+(s?.66:1)+'" stop-color="'+f+'"/>'+(s?'<stop offset="1" stop-color="'+s+'"/>':"")+"</linearGradient>"),K=()=>{i("<defs>"),y("sky","#dcece9","#f6f4e9","#f8efd9"),y("face","#fffdf2","#eadfc9"),y("win","#344e57","#58838a","#799d99"),y("shade","#9daba3","#dfdbcb"),y("con","#d2d8cf","#f8f2df"),y("glass","#45616b","#789caa"),y("gold","#fff1aa","#dea245","#ac6927"),i('<pattern width="10" height="10" id="'+e+'tile" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" stroke="#bfc6bb" fill="none" opacity=".47"/></pattern>'),i("</defs>")};function M(a,u,f,s=1){b(a,u,f/180),c(0,1,55,6,"#9eaa8f"),t("M-11 0L-6 -82L-49 -128L-7 -97L-1 -166L6 -111L40 -142L7 -83L10 0Z","#6b674f");for(let[d,X,P,ee]of[[-5,-139,60,"#678569"],[-36,-112,36,"#54755f"],[33,-124,45,"#5d7c59"],[13,-144,45,"#729764"],[-21,-152,42,"#8da764"],[-43,-132,26,"#9eae69"],[47,-128,23,"#8d9e58"],[14,-165,29,"#a6b774"],[-7,-110,20,"#658558"]])p(d*s,X,P*s,ee);for(let d=0;d<17;d++)c(Math.sin(5*d)*42,-124-12*(d%5),3+d%4,2+d%2,"#cfce8366");j(-2,-62,-33,-109,"#6b674f",4),j(1,-60,29,-106,"#6b674f",4),v()}function x(a,u,f,s,d=3){n(a-2,u-2,f+4,s+4,"#eeeade"),n(a,u,f,s,N("win")),t("M"+a+" "+u+"h"+f+"l-"+f*.4+" "+s+"h-"+f*.6+"Z","#b1d3d017");for(let X=1;X<d;X++)n(a+f/d*X-1,u,2,s,"#bbc9bd");n(a,u+s*.27,f,2.2,"#c2cebe"),n(a,u,f,2.7,"#233d46")}function C(a,u,f,s=!1){n(a-5,u,f+10,11,s?"#a45744":"#f4f1dd"),n(a-8,u-5,f+16,6,s?"#594b43":"#607171"),n(a-1,u+11,f+2,5,"#54615855")}function O(a,u,f,s=33){t("M"+(a-9)+" "+u+"l"+f*.12+" -"+s+"h"+(f*.76+18)+"l"+f*.12+" "+s+"Z","#4a5659");for(let d=0;d<4;d++)n(a-8+d*10,u-1-d*s/4,f+16-20*d,2,"#728087");n(a-11,u,f+22,6,"#424f50")}function F(a,u,f,s,d){let X=Math.min(.45*f,.6*s);t("M"+a+" "+(u+s)+"V"+(u+X)+" Q"+a+" "+u+" "+(a+f/2)+" "+u+" T"+(a+f)+" "+(u+X)+"V"+(u+s)+"Z",d)}function E(a,u,f=1){let s=u==="C"?6:u==="E"||u==="F"||u==="H"||u==="dorm"?4:5,d=188;b(a,0,f),n(-94,-s*30,d,s*30,u==="new"?"#b45b46":"#e2e3d7");for(let X=0;X<s;X++){let P=-(X+1)*30;for(let ee=0;ee<6;ee++){let Y=-89+30*ee;x(Y,P+4,25,17,2)}n(-95,P+20,190,7,"#f8f2e6"),n(-95,P+28,190,3,"#667b79")}for(let X of[-1,1])n(X*64-4,-s*30,8,s*30,"#f8f4e5");if(C(-94,-s*30,d),u==="B"){n(-94,-152,33,30,N("sky")),n(61,-152,34,30,N("sky")),n(-39,-48,78,48,"#f7f1df");for(let X of[-1,0,1])p(X*21,-34,6,"#436165"),F(X*21-8,-22,16,22,"#314c50")}if(u==="F"){t("M-55 -120Q0 -189 55 -120M-43 -119Q0 -170 43 -119 M0 -120V-152","none","#e7e4d7",8);for(let X of[-48,-25,25,48])n(X-3,-73,6,73,"#808e86")}if(u==="E")for(let X of[-62,62]){n(X-15,-132,30,132,"#f6f4e8");for(let P=0;P<3;P++)p(X,-106+P*31,7,"#49706b")}if((u==="G"||u==="office")&&n(-50,-166,100,19,"#bfcfd0"),(u==="new"||u==="office")&&O(-94,-s*30,188,23),u==="C")for(let X=0;X<25;X++)n(X*7-85,-190,3,26,"#f3f0e8");u==="dorm"&&n(-99,-126,198,11,"#954e44"),u==="H"&&(n(-98,-128,114,36,N("sky")),n(-96,-94,116,7,"#eeeadd")),u==="J"&&n(-66,-132,132,132,"none",0,'stroke="#fcf3d8" stroke-width="13"'),v()}function R(a,u,f,s=1){if(b(a,u,s),f==="globe")c(0,0,85,14,"#788f81"),c(0,-6,80,12,"#72a6af"),t("M-32 -8Q12 -52 17 -101Q10 -58 48 -34Q-3 -42 -1 -8Z","#839597"),t("M26 -6Q-48 -62 -60 -123Q-39 -72 63 -65Q8 -49 26 -6Z","#f4f1d9","#85988e",2),p(0,-124,24,N("gold"),"#b8853f",2),p(-7,-132,5,"#ffecad");else if(f==="gate")n(-82,-117,35,117,"#b54a3b"),n(-69,-145,8,32,"#969c95"),p(-65,-152,8,"#faf5dc"),n(-82,-119,35,5,"#7d4231"),n(-93,-29,80,29,"#804337"),n(30,-68,64,68,"#ab5141"),n(33,-60,58,40,"#d0ddd8"),x(41,-52,42,23),n(22,-71,82,9,"#fcf3d9"),n(-92,-9,80,9,"#6f4637"),M(24,-4,103,.91);else if(f==="pavilion"||f==="academy"){let d=f==="academy"?"#40494b":"#a24832";for(let X of[-1,1])n(X*48-4,-96,9,96,"#984932"),n(X*27-4,-96,7,96,"#853e30");n(-63,-10,126,12,"#b7b19c"),t("M-87 -98Q-29 -90 0 -149Q25 -92 86 -99Q73 -83 0 -84Q-63 -80 -87 -98",d),p(0,-150,5,d),n(-59,-86,118,6,"#a26542")}else if(f==="basket"||f==="track")n(-88,-18,176,18,f==="basket"?"#729f8c":"#a15444"),j(-82,-12,84,-12,"#ece6d3",3),f==="basket"?(n(-32,-102,8,88,"#276257"),j(-30,-100,14,-124,"#266559",7),n(-8,-152,69,46,"#f4edd8",2,'stroke="#47796d" stroke-width="3"'),n(13,-132,27,21,"none",0,'stroke="#b56141" stroke-width="3"'),c(27,-107,20,4,"#c25739"),t("M10 -106L19 -83H35L44 -106","none","#e8e0cb",3)):(t("M-73 -19V-63L87 -51V-19Z","#829283"),n(-84,-79,169,9,"#f9f5e9"),j(-72,-78,-69,-21,"#576f71",5),j(42,-78,42,-21,"#576f71",5));else if(f==="wall")n(-110,-53,220,53,"#c6cbbd"),n(-110,-58,220,5,"#7d8a7e"),M(2,-3,140);else if(f==="tree")M(-29,-1,176),M(37,-2,122);else if(f==="clock")n(-40,-154,80,154,"#a65541"),n(-46,-164,92,12,"#f5f1df"),O(-39,-163,78,18),p(0,-116,28,"#faf2d6","#864338",3),j(0,-116,-1,-136,"#523f39",3),j(0,-116,13,-110,"#523f39",3),x(-21,-78,42,78,3);else if(f==="rock")t("M-78 0L-84 -42L-36 -86L22 -97L78 -59L90 0Z","#b59375"),S(0,-34,"校训石",23,"#744534");else if(f==="south"){n(-96,-101,192,101,"#b4704b"),F(-28,-64,56,65,"#625b4f"),n(-72,-139,144,53,"#af643b");for(let d of[-1,1])n(d*54-13,-143,26,143,"#963e36")}else E(0,f,1);v()}return{R:n,O:p,P:t,E:c,L:j,T:S,start:b,end:v,add:i,def:K,g:N,tree:M,pane:x,cap:C,tileRoof:O,arch:F,icon:R,result:()=>l.join("")}}function Gt(e,l,i,n){let{R:t,P:p,O:c,E:j,L:S,T:b,start:v,end:N,add:y,def:K,g:M,tree:x,pane:C,cap:O,tileRoof:F,arch:E,icon:R}=l,a=e.code,u=e.levels.length,f=635,s=u>=7?66:u===6?77:u===5?90:u===4?96:u===3?105:121,d=f-s*u,X=[],P=[],ee=e.group===1,Y=e.site==="new",fe=a==="P"||a==="XZ",Nt=Y?"#a85844":"#f2efe4",zt="#445960",J=186,ke=1254,Q=ke-J,Vt=33;K(),t(0,0,1440,724,M("sky")),p("M0 172Q94 92 193 160Q275 53 417 139L543 189Q665 50 781 154Q944 25 1088 142Q1229 93 1324 148L1440 120V477H0Z","#cbddd2"),p("M0 219Q44 154 162 204Q272 99 348 186L517 205L810 151L1177 217Q1273 132 1440 195V436H0Z","#bacec0");for(let o of[-1,1])for(let r=0;r<10;r++)c(720+o*(525+r*22),310-Math.sin(r*33+o)*22,45+r%4*5,r%2?"#97ad89":"#a3b78d");t(0,332,1440,282,"#d7dcc7"),t(0,611,1440,113,"#dad7c5"),t(0,621,1440,4,"#f2ecda");for(let o=0;o<10;o++)S(134*o,624,163*o-121,680,"#afb7a9",1.5);t(0,672,1440,52,"#7b8b84"),t(0,664,1440,9,"#f6efdd"),t(0,677,1440,4,"#68756d");for(let o=0;o<20;o++)t(14+o*79,699,40,3,"#f9f3de");j(720,638,622,18,"#52695e33");for(let o of[-1,1]){let r=o===-1?89:1351;t(r-77,35,154,130,"#fffff2",12,'stroke="#879e89" stroke-width="1.5"'),t(r-78,29,156,40,"#235b4c",8),t(r-78,59,156,11,"#235b4c"),b(r,57,o===-1?"← 左手 · "+i.ls:"右手 · "+i.rs+" →",22,"#ffffff"),b(r,109,o===-1?i.left:i.right,(o===-1?i.left:i.right).length>4?26:29,"#143f35",800),b(r,142,o===-1?i.detailL:i.detailR,21,"#516860",600),S(r,165,r,211,"#476754",3),c(r,213,6,"#fff","#326253",3),R(r+o*18,401,o===-1?i.iconL:i.iconR,.73),t(r-91,401,182,7,"#849788"),x(r+o*13,610,181,.99);for(let g=-3;g<4;g++)c(r+g*28,604+8*Math.sin(g),22+g%2*7,g%2?"#748958":"#65805e");t(r-100,612,200,14,"#9da38a"),t(r-100,608,200,5,"#f8efda")}let at=(o,r,g,h,Z,A=0)=>{X.push({c:o,u:r,y:g,v:h,h:Z,stretch:A})};function pe(o,r,g,h,Z=Nt){t(o,r,g,h,Z),t(o,r,g,h,M("tile")),t(o,r,4,h,"#9d9f95")}function Je(o,r,g,h,Z,A=!1){let T=a==="A"||a==="B"?3:a==="D"?4:3;a==="A"&&(o===J||o+g>ke-.4)&&(T=4);let L=a==="D"||a==="A"&&Z===4||Y,B=Z===1;t(o,r,g,h,M("shade"));for(let k=0;k<T;k++){let w=g/T,D=o+w*k;B&&(k===0||k===T-1)?(t(D+w*.21,r+h*.21,w*.58,h*.79,"#3d5a55"),C(D+w*.27,r+h*.26,w*.46,h*.29,2),t(D+w*.3,r+h*.6,w*.4,h*.31,"#44695c"),c(D+w*.68,r+h*.64,2.5,"#e5b978")):C(D+w*.1,r+h*.17,w*.8,h*.53,3)}if(A||a==="A"&&Z===1||a==="C"||a==="D"&&Z===1||Y&&Z===1){let k=A?T:a==="C"?2:T;for(let w=0;w<k;w++){let D=o+g*w/k;if(t(D,r,8,h,"#fffaf0"),t(D+8,r,3,h,"#666b6855"),B&&t(D,r+h*.72,8,h*.28,"#78857e"),A){let V=D+8,_=g/k-8;p("M"+V+" "+r+"h"+_+"v28Q"+(V+_/2)+" "+(r-10)+" "+V+" "+(r+28)+"Z","#fbf9ed"),p("M"+V+" "+(r+28)+"q"+_/2+" -38 "+_+" 0","none","#7c8980",1.9)}}}else t(o,r,9,h,"#fbf9ec"),t(o+9,r,4,h,"#4c565c44");if(!B){let k=r+h*.605;if(L){for(let w=4;w<g;w+=7)t(o+w,k,1.6,h*.32,"#e7ebdf");for(let w of[k-4,k+1,k+16])t(o,w,g,2.8,"#f7f3ea");t(o,k-5,g,2.2,"#526563")}else t(o,k+3,g,r+h-k-4,"#f3f0e4"),t(o,k+5,g,r+h-k-5,M("tile")),t(o,k,g,4,"#fcfbf2"),t(o,k-6,g,3.1,"#4f6365")}t(o,r+h-8,g,10,Z===1?"#858881":Y?"#985443":"#d4d3c7"),t(o,r,g,6,"#fbf9ec"),t(o,r+6,g,4,"#30423d4a")}fe||(t(J-16,f+7,Q+32,11,"#a1a696"),t(J-10,f+3,Q+20,7,"#ede8d6"),t(J,f-3,Q,8,"#b8b8ae"));for(let o of e.levels){let r=i.flip?[...o.cells].reverse():o.cells,g=f-s*o.f,h=T=>T.stair?a==="A"?.39:a==="C"?.42:.46:T.aux?.61:T.weight,Z=r.reduce((T,L)=>T+h(L),0),A=J;for(let T of r){let L=Q*h(T)/Z,B=g,k=s;if(T.gap){A+=L;continue}if(fe)R(A+L/2,f-66,(a==="P"?["gate","south","basket","J","wall","tree"]:["gate","clock","track","basket","new","tree"])[T.n-1],.78),at(T,A,B,L,k),b(A+L/2,f-228,T.label,25);else if(T.stair){if(o.f===1&&P.push([A,L,T.stair]),pe(A,B,L,k,Y?"#a75541":"#f5f3e9"),(a==="B"||a==="C"&&o.f<5||Y)&&C(A+L*.19,B+k*.18,L*.62,.52*k,2),o.f===1){t(A+5,B+4,L-10,k-4,"#50615b");for(let w=0;w<7;w++)t(A+8,B+k-w*5-5,L-16,4,"#b6b6a6")}}else{if(pe(A,B,L,k),T.aux)t(A+6,B+7,L-12,3,"#6a8285"),o.f===1&&t(A+L*.27,B+k*.32,L*.46,k*.68,"#50706c");else if(e.teaching)if(a==="B"&&o.f===1&&T.n===3)for(let w=0;w<3;w++)E(A+L*(.04+w*.32),B+7,L*.28,k-6,w===1?"#6d8566":"#374b4b");else if(a==="C"&&o.f===1){let w=L/12;for(let D=0;D<12;D++){let V=A+w*D;D===5||D===6?(C(V+7,B+15,w-14,k-16,3),t(V-6,B+8,w+12,5,"#657579")):(C(V+5,B+15,w-10,k*.49,4),t(V,B+k*.71,w,k*.29,"#88948c"))}t(A,B,L,6,"#eceadc")}else Je(A,B,L,k,o.f,(a==="A"||a==="B")&&(o.f===2||o.f===5&&T.n!==1&&T.n!==5));else if(a==="K"||a==="L"||a==="M"||a==="N"||e.group===5)Je(A,B,L,k,o.f),t(A+4,B+6,L-6,6,T.n===3||T.n===4?"#dbba6c":"#9b564b"),o.f!==1&&o.f%2===0&&t(A+L-21,B+24,17,15,"#f0eee1");else if(a==="H"||a==="E"||a==="J")Je(A,B,L,k,o.f),a==="H"&&t(A,B+k-21,L,5,"#f7eee3");else if(a==="XK"){for(let w=0;w<5;w++)C(A+L*w/5+4,B+14,L/5-8,k*.7,3);for(let w=0;w<3;w++)t(A+L*w/3,B,12,k,"#803b28");F(A,B,L,24)}else{let w=a==="G"||a==="F"?2:3;for(let D=0;D<w;D++)C(A+6+L/w*D,B+k*.19,L/w-12,k*.53,5);t(A,B+k*.73,L,8,"#686c642e"),t(A,B+k-6,L,6,"#83928c"),Y&&t(A,B+9,L,6,"#e4ded0")}at(T,A,B,L,k)}A+=L}}if(fe)b(720,222,"分散在校内的几个位置",36),b(720,270,"按地标选附近的房间",24,"#38564d");else{for(let o of[J,ke-7]){let r=d+(a==="B"||a==="H"&&o===J||a==="XK"?s:0);t(o,r,7,f-r,"#fcf8e9")}if(a==="B"){let o=Q/5.92;O(J,d+s,o),O(ke-o,d+s,o),O(J+o,d,Q-o*2);for(let[h,Z]of P){t(h-4,d-25,Z+8,4*s+27,"#f1efe6"),O(h-4,d-29,Z+8,!0);for(let A=1;A<5;A++)E(h+11,f-s*(A+1)+21,Z-22,41,M("win"))}let r=P[0][0]+P[0][1],g=P[1][0]-r;t(r-30,f-2*s-2,g+60,s+5,M("face")),t(r-30,f-2*s-2,g+60,s+5,M("tile"));for(let h of[-1,0,1]){c(720+h*69,f-2*s+32,20,"#415c5e","#c5c7b7",4);for(let Z of[-8,0,8])S(720+h*69+Z,f-2*s+14,720+h*69+Z,f-2*s+50,"#a8bdb5",2)}t(r-38,f-2*s-8,g+76,10,"#72544c"),t(642,f-2*s-40,156,32,"#faf7eb"),b(720,f-2*s-15,"丽 泽 楼",26,"#523f37")}else if(a==="H"||a==="XK"){if(a==="H"){O(J,d+s,Q*.6),O(J+Q*.6,d,Q*.4);let o=J+Q*.647;for(let r=0;r<3;r++){let g=f-s*(r+1);p("M"+(o-47)+" "+(g+s-6)+"l94 -"+(s-15)+"v11l-94 "+(s-15)+"Z","#eeeee4","#617b7d",2),S(o-47,g+s-26,o+47,g-13,"#5c747b",3);for(let h=0;h<10;h++)S(o-46+h*10,g+s-25-h*8.7,o-46+h*10,g+s-4-h*8.7,"#496772",1.4)}t(o-118,f-s,236,11,"#e7e3d6"),t(o-121,f-s+11,242,5,"#67665f")}}else O(J,d,Q,Y||e.group===2&&a!=="J"),Y&&F(J-4,d-5,Q+8,34);if(a==="L"||a==="K")for(let o=0;o<4;o++){let r=d+o*s+2;t(J+Q*.28,r,Q*.44,15,"#af9262");for(let g=0;g<6;g++)t(J+Q*(.28+g*.073)+2,r,Q*.073-5,13,a==="L"?"#eae6b9":"#e0e8e1")}if(a==="A"){for(let[o,r,g]of P)if(t(o-1,d-10,r+2,s*4+11,"#f5f3e8"),t(o+2,d-10,r-4,s*4+11,M("tile")),t(o-4,d-15,r+8,7,"#5a6868"),t(o+r-3,d+2,5,4*s,"#79898855"),g===2)for(let h=0;h<3;h++)b(o+r/2,d+78+70*h,"光华楼"[h],39,"#633b33",800,'font-family="STKaiti,KaiTi,serif"')}if(a==="C"){let o=J+86;t(o,d-26,Q-172,58,"#eeeeda");for(let r=0;r<53;r++)t(o+5+r*(Q-180)/53,d-20,10.4,49,"#5a7074");t(o-7,d-32,Q-158,8,"#ece8d8"),t(o,d+30,Q-172,6,"#536866");for(let[r,g]of P){t(r-1,d-12,g+2,s*5+11,"#f7f5ea");for(let h=0;h<5;h++)C(r+9,d+15+s*h,g-18,s-22,2)}t(671,f-s+6,98,6,"#455963")}if(a==="D"){for(let o=1;o<=u;o++)t(J-5,f-o*s,Q+10,8,"#fcf8eb"),t(J-2,f-o*s+9,Q+4,3,"#9d907f");for(let[o,r]of P)for(let g=1;g<u;g++)t(o+2,f-g*s-40,r-4,38,"#f1efe3"),S(o+6,f-g*s-22,o+r-6,f-g*s-22,"#afafa2",3)}if(a==="E"){for(let o of[J+Q*.21,J+Q*.79]){pe(o-50,d-22,100,s*4+22),O(o-50,d-24,100);for(let r=0;r<3;r++){let g=d+35+s*r;c(o,g,24,"#507579","#bec7ba",5);for(let h of[-8,0,8])S(o+h,g-20,o+h,g+20,"#abcbc1",3)}}pe(552,f-s-12,336,22);for(let o of[0,1,2,3])t(564+o*101,f-s+10,8,s-10,"#acc0bc")}if(a==="F"){t(411,d-11,618,17,"#edece1");for(let o=0;o<2;o++){let r=470+55*o;p("M"+r+" "+(d-5)+"Q720 "+(d-233+65*o)+" "+(1440-r)+" "+(d-5),"none","#667c79",17),p("M"+r+" "+(d-5)+"Q720 "+(d-234+66*o)+" "+(1440-r)+" "+(d-5),"none","#fffcf1",13)}S(720,d-115,720,d-4,"#fffbeb",12);for(let o of[435,526,914,1005])t(o-9,f-s*2.2,18,s*2.2,"#627c7a"),t(o-5,f-s*2.2,5,s*2.2,"#bfd1cc"),t(o-15,f-17,30,17,"#ebeada");t(396,f-s*2.3,648,22,"#f4f1e7"),t(411,f-s*2.3+22,618,6,"#879493");for(let o of[-1,0,1])E(720+71*o-30,f-s+10,60,s-7,o===0?"#526e55":"#435858")}if(a==="G"||a==="XJ"){for(let o of[J+Q*.235,J+Q*.765]){pe(o-28,d-41,56,s*u+41),t(o-10,d,20,u*s,"#70919a");for(let r=0;r<3;r++)t(o-30,d-38+r*10,60,5,"#e5dfce")}t(466,d-39,508,36,"#ebe9db");for(let o=0;o<21;o++){let r=467+o*24;p("M"+r+" "+(d-31)+"l12 24l12 -24","none","#a05242",5)}t(530,f-s-17,380,28,"#fffef6"),t(555,f-s+11,330,s-11,"#334f50");for(let o=0;o<6;o++)t(570+55*o,f-s+11,4,s-11,"#e5e7df")}if(a==="XL"){t(504,f-3*s-7,432,3*s+9,"#c6795a",24);for(let o=0;o<3;o++){let r=f-(o+1)*s;for(let g=0;g<9;g++){let h=(g-4)*45,Z=Math.abs(g-4)**2*.6;C(720+h-20,r+20+Z,40,55,2)}p("M490 "+(r+12)+"Q720 "+(r-16)+" 950 "+(r+12),"none","#f9f0db",14)}p("M490 "+(f-3*s+4)+"Q720 "+(f-3*s-26)+" 950 "+(f-3*s+4),"none","#4f5c60",9)}if(a==="J"){for(let o of[J+32,ke-73])pe(o,d,41,u*s,"#f7f1d7");t(J+66,d+9,Q-134,21,"#fbf8e3"),t(J+79,d+s+2,Q-158,15,"#e6dec7")}if(a==="G"||a==="F"||a==="E"||a==="H"){let o={G:"综合楼",F:"图书馆",E:"第二实验楼",H:"第一实验楼"}[a],r=a==="H"?J+Q*.647:720,g=a==="F"?f-s*2.3+19:f-s+4;t(r-90,g-21,180,26,"#f7f5ef"),b(r,g,o.split("").join(" "),20,"#59443d",800,'font-family="KaiTi,STKaiti,serif"')}if(P.length)for(let[o,r,g]of P)t(o-9,f+3,r+18,33,"#d7ded1",4,'stroke="#849787" stroke-width="1.5"'),b(o+r/2,f+27,g===1?"西梯":"东梯",21,"#33534b")}let Me=Y?"#23517c":e.group===1?"#26576a":e.group===2?"#7a412c":"#134f43";for(let o of e.levels){if(fe)continue;let r=f-(o.f-.5)*s;t(129,r-18,50,37,"#fcf7e7",7,'stroke="#7f9289" stroke-width="1.6"'),b(154,r+10,o.f+"F",26,"#204b42",800,'font-family="Arial"')}for(let{c:o,u:r,y:g,v:h,h:Z}of X){let A=a==="B"&&o.n===3&&o.f===2||o.aux,T=o.aux?22:Y?32:A?27:a==="C"?31:35,L=r+h/2,B=g+Z*(fe?.53:A?.78:o.f===1?.51:a==="C"&&o.f===6?.68:.635),k=Math.min(h-4,o.aux?76:T*(Y?3.53:3.2)+16),w=o.aux?35:T+13;o.aux&&(B=g+Z*.57),a==="F"&&o.f===3&&(B=g+.37*Z),["G","H","E"].includes(a)&&o.f===2&&(B=g+Z*.43),a==="B"&&o.f===3&&o.n===3&&(B=g+Z*.33);let D=o.label;a==="C"&&o.f===1&&o.n===1&&(D="阅览室");let V='class="frontCell'+(o.loose?" zone":"")+'" data-id="'+o.id+'" '+(n?'role="button" tabindex="0" aria-label="'+o.id+(D?" "+D:"")+'"':"");v(0,0,1,V),t(r,g,h,Z,"#ffffff00"),y('<g class="numberPlate">');let _=D&&!fe&&!o.aux&&h>180,Ze=T*(.81+.59*(o.id.length-1)),De=10,Oe=_?Math.min(24,Math.floor((h-36-Ze)/D.length)):0,rt=_?D.length*Oe:0,Le=_?Math.min(h-6,Ze+De+rt+24):k;t(L-Le/2+2,B-w/2+4,Le,w,"#18343448",6),t(L-Le/2,B-w/2,Le,w,o.aux?"#f8edd6":"#fffdf2",6,'class="plaque" stroke="'+Me+'" stroke-width="2.6"'+(o.loose?' stroke-dasharray="9 5"':""));let Qt=L-(_?(rt+De)/2:0);b(Qt,B+T*.345,o.id,T,Me,800,'font-family="Arial"'),_&&b(L+(Ze+De)/2,B+Oe*.34,D,Oe,Me),o.aux&&b(L,B-22,"卫",17,Me),N(),N()}let Ft=e.code+"　"+e.name,st=a==="C"||u>=7||a==="XJ"?52:73;b(720,st,Ft,u>5?44:54,Me,800,'font-family="STZhongsong,Songti SC,SimSun,serif" letter-spacing="3"'),b(720,st+(u>5?36:43),i.feature,u>5?23:26,"#425e54",600,'letter-spacing="3"');let Tt=i.stance+"　·　"+i.clue,Rt=fe?"按地标找位置　·　"+i.clue:Tt;t(225,677,990,42,"#f8f6ec",21),b(720,706,Rt,24,"#234f43")}function Ne(e,l=!1,i=""){let n="elev"+e.code+i,t=bt(n);return Gt(e,t,Ye(e),l),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 724" class="front" role="group" aria-label="'+e.name+'正面示意">'+t.result()+"</svg>"}function vt(e,l=!1,i=""){let n=bt("loc"+e.code+i),{R:t,P:p,T:c,L:j,O:S,add:b,start:v,end:N}=n;b('<svg class="positionMap" viewBox="0 0 910 240" aria-label="位置示意，按校园图左西右东" xmlns="http://www.w3.org/2000/svg">');let y=e.code,K=e.site==="new",M="#144f42",x="#aa482c";t(0,0,910,240,"#f1f1e5",14);function C(F,E,R,a,u,f,s=!1){l&&F&&b('<a class="locatorBtn" href="#'+F+'">');let d=F===y;if(t(E,R,a,u,d?x:F?"#d5e4d7":"#e0e7d3",5),c(E+a/2,R+u*.5+(s?6:8),(F?F+" ":"")+f,s?17:21,d?"#fff":M,d?800:600),d&&e.group<=1){let X=E+a/2,P=e.group===1?173:131,ee=e.group===1?-1:1;p("M"+X+" "+P+"l-12 "+14*ee+"h24Z",x),S(X,P+18*ee,6,x)}l&&F&&b("</a>")}if(K){let F=["XA","XB","XC","XD","XE","XF"],E=["萤竹南","萤竹北","丽泽南","丽泽北","梅国南","梅国北"];for(let[R,a]of F.entries())C(a,R<=1?190:660,150-R%2*40-(R>3?80:0),173,34,E[R],!0);if(C("XG",190,193,173,38,"光华楼",!0),C("XH",660,193,173,38,"东风楼",!0),C("XK",383,38,190,54,"道源书院"),C("XJ",383,111,190,41,"办公楼"),C("XL",5,14,158,45,"食堂"),C("",6,100,154,98,"田径场"),C("",201,10,152,46,"生活区"),e.group===5){t(180,0,193,239,"#f1f1e5");for(let[R,a]of["XM","XN","XP","XQ","XR","XS","XT"].entries())C(a,193,204-R*32,164,29,"第"+(R+1)+"排",!0)}S(623,202,15,"#a86b45"),c(622,183,"钟楼",17,"#7f4a2e"),c(475,191,"校训石",17,"#88533a"),c(476,226,"↑ 正大门",22,"#954936"),c(607,20,"左西 · 右东",16,"#61786c")}else{p("M0 2H910V26Q759 28 535 16T0 23Z","#bcd9d9"),c(722,17,"章　水",16,"#377678"),C("",8,26,155,49,"篮球场"),C("M",188,5,104,25,"沿河排",!0),C("K",188,34,104,25,"中排",!0),C("L",188,63,104,25,"南排",!0),C("N",299,34,108,25,"东段",!0),C("J",417,22,119,47,"食堂"),S(345,75,12,"#6d8a4c"),c(393,81,"樟树",17),t(8,135,859,33,"#d8d6c6",8),c(152,159,"←  主 干 道",20,"#5e624e"),c(504,159,"进校方向  ←",18,"#5e624e");for(let[F,E,R,a]of[["A",8,178,"光华楼"],["B",191,181,"丽泽楼"],["C",398,223,"萤竹楼"],["D",628,151,"梅国楼"]])C(F,E,93,R,37,a);for(let[F,E,R,a]of[["E",7,177,"第二实验楼"],["F",193,174,"图书馆"],["G",397,162,"综合楼"],["H",570,199,"第一实验楼"]])C(F,E,174,R,37,a);S(800,151,14,"#bd8b36","#fff3c6",4),c(802,121,"金球",15);for(let F=0;F<3;F++)c(863,123+F*30,"东大门"[F],23,x);S(207,225,9,"#6bb2bf","#477b84",1.7),c(240,231,"水池",16,"#285d67"),p("M351 224h18l-9 -10Z","#9c3d33"),t(356,224,8,9,"#b6422b"),c(303,232,"↓ 南大门",16,"#845433"),c(390,232,"小亭",15,"#98492f");for(let F of[-1,0,1]){let E=794+F*16,R=F?182:174;j(E,R,E,204,"#576b64",2),t(E,R+1,F?12:14,F?8:10,F?"#81bfda":"#c33425")}t(775,203,59,5,"#74847e"),c(803,230,"升旗台",16,"#884231"),c(676,232,"左西　·　右东",17,"#627565")}O();function O(){b("</svg>")}return n.result()}var Kt,ze=ge(()=>{Kt={A:["主路尽头","西侧围墙","wall","丽泽楼","三圆窗穿堂","B","楼后是篮球场，隔路对着第二实验楼","两排连拱 · 楼名竖排"],B:["光华楼","往篮球场","A","萤竹楼","往食堂路口","C","穿堂后有老樟树，隔路对着图书馆","中间高一层 · 三圆窗和三拱门"],C:["丽泽楼","三圆窗穿堂","B","梅国楼","走廊相接","D","身后是综合楼一带，东侧通梅国楼","顶层格栅 · 一层阅览室"],D:["萤竹楼","走廊相接","C","金球雕塑","再往东大门","globe","从东大门进来，主路右手边第一栋","五层长外廊 · 细栏杆"],E:["校园西墙","车棚方向","wall","图书馆","有双拱屋顶","F","站在车棚一侧，楼后隔路是光华楼","双塔圆窗 · 中间门厅"],F:["第二实验楼","两列圆窗","E","综合楼","再往东门","G","左手是水池，右手是红亭，穿过门洞正对丽泽楼","双层圆弧 · 四根银柱"],G:["图书馆","往第二实验楼","F","第一实验楼","去东大门","H","面前是综合楼广场，楼后隔路是萤竹楼","长窗与白框 · 屋顶斜撑"],H:["综合楼","广场方向","G","东大门","升旗台方向","gate","左低右高，右边的升旗台正对主路另一侧的金球","两段高低 · 门廊旁楼梯"],J:["学生宿舍","往篮球场","dorm","河岸树丛","卫生间方向","tree","面朝食堂长立面，章水在楼后","回廊与大方框 · 楼后临河"],K:["篮球场","光华楼后","basket","东段短楼","再到食堂","dorm","与东段短楼平齐，北面是沿河排","位置暂按宿舍排次"],L:["篮球场","光华楼后","basket","食堂","生活区路口","J","长楼以南，中央有一排浅色遮阳板","浅色遮阳板 · 红色檐边"],M:["篮球场","光华楼后","basket","食堂方向","靠樟树","tree","靠章水的一排，南面是中排宿舍","卫星图推定 · 楼层待核"],N:["中排宿舍","篮球场方向","dorm","食堂","靠章水","J","生活区东侧短楼，靠近食堂","位置暂按宿舍排次"],P:["南大门","红瓦拱门","south","东大门","红色门柱","gate","各位置分散，按地标找附近的用房","分散地标"],XA:["田径场","西看台方向","track","校前广场","办公楼方向","office","萤竹楼中靠近校门的一排，北楼在后面","南楼 · 红砖白廊"],XB:["田径场","西看台方向","track","办公楼","校园中轴","office","同组靠北一排，面朝楼时身后是南楼","北楼 · 红砖白廊"],XC:["校前广场","办公楼方向","office","东侧围墙","校园东边","wall","从钟楼往北，丽泽楼中靠校门的一排","南楼 · 红砖白廊"],XD:["办公楼","校园中轴","office","东侧围墙","校园东边","wall","丽泽楼靠北一排，再往北是梅国楼","北楼 · 红砖白廊"],XE:["道源书院","往山坡","academy","东侧围墙","校园东边","wall","靠丽泽楼的一排，北楼在后面","南楼 · 红砖白廊"],XF:["道源书院","往山坡","academy","东侧围墙","校园东边","wall","同组靠北一排，面朝楼时身后是南楼","北楼 · 红砖白廊"],XG:["田径场","西看台方向","track","校前广场","校训石方向","rock","进正大门后左侧，身后靠庾岭大道","红砖立面 · 灰色屋面"],XH:["钟楼","校前广场","clock","东侧围墙","校园东边","wall","进正大门后右侧，旁边是钟楼","红砖立面 · 灰色屋面"],XJ:["萤竹楼","往田径场","new","丽泽楼","靠东侧","new","校前广场中轴是芷宾楼，身后是校训石","中轴大楼 · 两侧连廊"],XK:["西侧院廊","球场方向","academy","东侧院廊","梅国楼方向","academy","从山脚拾级而上，正厅居中","灰瓦白墙 · 围合院落"],XL:["篮球场方向","校园西边","basket","生活区","宿舍方向","new","以圆弧门面和生活区道路作为参照","圆弧门面 · 砖红横带"],XZ:["西看台","田径场边","track","钟楼","校门一侧","clock","各位置分散，按地标找附近的用房","分散地标"]}});function Ve(e,l){let i=e.querySelector(".plaque");if(!i||!l.length)return;let n=Number(i.getAttribute("x")),t=Number(i.getAttribute("width")),p=Number(i.getAttribute("y")),c=Number(i.getAttribute("height")),j=i.parentNode,S=e.dataset.id,N=(l.length===2&&l.some(E=>E.id==="B202"&&E.year==="2019 年入学")&&l.some(E=>E.id==="B202"&&E.year==="2019 级 · 分班图")?"高一2班·理2":l.length!==1?l.length+" 条记录":(l[0].usage||"见补充")+(l[0].guess?"？":"")).replace(/([一二三四五六])\s*[(（]\s*(\d{1,3})\s*[)）]\s*班/g,"$1$2班"),y=Array.from(N).length,K=Math.max(4,Math.floor((t-8)/12)),M=y>K?Array.from(N).slice(0,K-1).join("")+"…":N;i.setAttribute("fill","#983e26"),i.setAttribute("stroke","#fff8cf"),i.removeAttribute("stroke-dasharray");let x=c<42?8:6;i.setAttribute("y",p-x),i.setAttribute("height",c+x*1.5),j.querySelectorAll("text").forEach(E=>E.remove());let C=n+t/2;function O(E,R,a,u,f){let s=document.createElementNS(yt,"text");for(let[d,X]of Object.entries({x:C,y:R,"font-size":a,"font-weight":"700","text-anchor":"middle",fill:u,"font-family":f}))s.setAttribute(d,X);s.textContent=E,j.append(s)}O(S,p+c*.29,Math.min(20,t*.26),"#ffecb4","Arial"),O(M,p+c*.86,Math.min(25,c*.53,(t-8)/Array.from(M).length),"white",me);let F=document.createElementNS(yt,"title");F.textContent=l.map(E=>[E.id,E.year,E.usage,E.detail,E.guess?"记不准":""].filter(Boolean).join(" · ")).join(`
+`),e.append(F),e.setAttribute("aria-label",S+" "+M)}function Ut(e,l,i){let n=[],t="";for(let p of l)e.measureText(t+p).width>i&&t&&(n.push(t),t=""),t+=p;return t&&n.push(t),n}async function wt(e,l,i,n=""){let t=l.filter(x=>$(x.id)?.b===e.code&&(!i||x.year===i));if(t.length>100)throw Error("这栋楼记录较多，请选一个学年再出图。");let p=document.createElement("div");p.innerHTML=Ne(e,!1,"save");let c=p.firstElementChild;for(let x of c.querySelectorAll("[data-id]"))Ve(x,t.filter(C=>C.id===x.dataset.id||C.id.slice(0,-1)===x.dataset.id));c.setAttribute("width",2880),c.setAttribute("height",1448),c.setAttribute("font-family",me);let j=new XMLSerializer().serializeToString(c),S=new Image;S.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(j),await S.decode();let b=document.createElement("canvas"),v=b.getContext("2d");v.font="500 25px "+me;let N=t.map(x=>[x.id,Ut(v,[x.year,x.usage,x.detail,x.guess?"记不准":""].filter(Boolean).join("　·　"),1240)]),y=896+N.reduce((x,C)=>x+C[1].length*35+15,0);if(y>7600)throw Error("图片需要分页，请选一个学年，或导出文字。");let K=Math.min(2,Math.sqrt(145e5/(1504*y)));b.width=Math.ceil(1504*K),b.height=Math.ceil(y*K),v.scale(K,K),v.fillStyle="#f8f6ee",v.fillRect(0,0,1504,y),v.font="700 34px "+qt,v.fillStyle="#144e40",v.fillText(Ht(e),38,52),v.textAlign="right",v.fillStyle="#9e462b",v.font="700 25px "+me,v.fillText(i||n||"房间回忆　/　定位编号",1465,49,720),v.textAlign="left",v.drawImage(S,32,78,1440,724);let M=843;for(let[x,C]of N){v.font="700 25px Arial",v.fillStyle="#9d462b",v.fillText(x,53,M),v.fillStyle="#183d35",v.font="500 25px "+me;for(let O of C)v.fillText(O,203,M),M+=35;v.fillStyle="#d6d9cd",v.fillRect(46,M-18,1412,1.6),M+=15}return v.fillStyle="#586860",v.font="500 23px "+me,v.fillText(t.length?"按回忆标注，年份和原话见上方。虚线表示大致分区，编号用于找位置。":"回复「编号＋年份或届别＋当年的班级或用途」。虚线表示大致分区，楼层和间数都可以补。",48,M+9),new Promise((x,C)=>b.toBlob(O=>O?x(O):C(Error("保存图片失败，请选较少的记录。")),"image/png"))}var yt,qt,me,Ht,xt=ge(()=>{We();ze();yt="http://www.w3.org/2000/svg",qt='"STZhongsong","Songti SC",SimSun,serif',me='"Microsoft YaHei","PingFang SC",sans-serif';Ht=e=>"大余中学 · "+(e.site==="new"?"庾岭大道新校区":"建桂街老校区")});function It(e){let i={A:[5,5,5,5,5],B:[4,5,5,5,4],C:[6,6,6,6,6,6,6,6],D:[5,5,5,5],E:[4,4,4,4,4],F:[3,4,4,4,3],G:[5,5,5,5,5],H:[3,3,3,4,4]}[e]||[4,4,4,4,4,4],n=192/i.length,t='<path d="M2 90H218" stroke-width="1.8"/>';if(i.forEach((p,c)=>{let j=14+n*c,S=90-p*12.5;t+='<path d="M'+j+" 90V"+S+"h"+n+"v"+(90-S)+'" fill="#f4f3e8"/><path d="M'+(j-1.5)+" "+(S-3)+"H"+(j+n+1.5)+'" stroke-width="3"/>';for(let b=0;b<p;b++){let v=89-12.5*b;if(t+='<path d="M'+j+" "+v+"h"+n+'"/>',e==="A"&&b===1||e==="B"&&b===0&&c===2||e==="F"&&b===0)for(let N=0;N<3;N++)t+='<path d="M'+(j+1.8+N*n/3)+" "+v+"v-5q"+(n/6-1.8)+" -8 "+(n/3-3.6)+' 0v5"/>';else if(e==="B"&&c===2&&b===4)for(let N=0;N<3;N++)t+='<circle cx="'+(j+(N+.5)*n/3)+'" cy="'+(v-5)+'" r="3.38"/>';else for(let N=0;N<3;N++)t+='<rect x="'+(j+2+N*n/3)+'" y="'+(v-8.9)+'" width="'+(n/3-3.68)+'" height="5.65" fill="currentColor" opacity=".44" stroke="none"/>'}}),e==="B"&&(t+='<path d="M86 90 V20 h8v70 M126 90V20h8v70" fill="#ecdfc7"/>'),e==="F"&&(t+='<path d="M64 40Q110 -3 156 40 M72 40Q110 12 148 40 M110 19V41" stroke-width="2.35"/>'),e==="C")for(let p=0;p<16;p++)t+='<path d="M'+(35+p*7)+' 11v9"/>';return'<svg viewBox="0 0 220 96" class="facade" aria-hidden="true" stroke="currentColor" stroke-width="1.1" fill="none">'+t+"</svg>"}function kt(e,l=!1){let i=l?"button":"div";return'<div class="gridRows">'+e.levels.map(n=>'<div class="floor"><div class="level">'+n.f+"<small>F</small></div>"+n.cells.map(t=>{let p='style="flex:'+t.weight+' 0 0"';return t.gap?'<div class="gap" '+p+' aria-label="退台"></div>':t.stair?'<div class="stair" '+p+'><svg viewBox="0 0 25 21" aria-hidden="true"><path d="M1 19h5v-4h5v-4h5V7h5V3h3"/></svg><span>'+t.label+"</span></div>":"<"+i+' class="unit'+(t.loose?" loose":"")+(t.aux?" aux":"")+(t.label?" common":"")+'" '+p+' data-id="'+t.id+'" aria-label="'+e.name+" "+Se(n.f)+" "+t.id+(t.label?" "+t.label:"")+'"><strong>'+t.id+"</strong>"+(t.label?"<small>"+t.label+"</small>":"")+'<span class="fill"></span></'+i+">"}).join("")+"</div>").join("")+"</div>"}function Ct(e){if(["P","XZ"].includes(e.code))return'<div class="direction other">按下方地标填写</div>';let[l,i]={A:["篮球场一侧","丽泽楼"],B:["光华楼","萤竹楼"],C:["丽泽楼","梅国楼"],D:["萤竹楼","金球雕塑"],E:["校园西边","图书馆"],F:["第二实验楼","综合楼"],G:["图书馆","第一实验楼"],H:["综合楼","东大门"]}[e.code]||["西端","东端"];return e.code==="A"&&(l="主路尽头"),'<div class="direction"><span>← '+l+"</span><b>"+(["A","B","C","D"].includes(e.code)?"站在主干道，面向楼":e.group===1?"左西右东 · 主干道在图上方":"左西右东")+"</b><span>"+i+" →</span></div>"}function Xt(e){return'<div class="titleRow"><div class="code">'+e.code+'</div><div class="titleBlock"><h2>'+e.name+"</h2><p>"+e.where+"</p></div>"+It(e.code)+"</div>"}function _e(e){let[l,i]=ie[e.group];return'<nav class="strip" aria-label="'+l+'">'+i.map(n=>{let{name:t}=le.find(p=>p.code===n);return'<a href="#'+n+'" class="'+(e.code===n?"here":"")+'"><b>'+n+"</b>"+t.replace("楼 · ","").replace("宿舍 · ","").replace("生活区 · ","")+"</a>"}).join("")+"</nav>"}var Mt,Lt=ge(()=>{je();Mt=e=>e.known?"实线按考点图分间　·　虚线请补分隔　·　楼梯仅示意":"虚线表示大致位置，格数和实际房间数可以不同"});var Yt=Jt(()=>{ct();xt();je();Lt();ze();We();var m=e=>document.getElementById(e),q=(e,l)=>m(e).onclick=l,H=(e,l)=>m(e).textContent=l,we=e=>le.find(l=>l.code===e),ue=!1,z="",Ce,se=new URLSearchParams(location.search).get("year")==="2019",ae=()=>se&&!ue&&re?.site==="old",et=()=>ue?I:ae()?Ae:G,$t={old:[["facades","四栋教学楼"],["labs","主路南侧"],["living","食堂宿舍"]],new:[["new-a","教学楼上"],["new-b","教学楼下"],["new-front","校前广场"],["new-public","书院食堂"],["new-life1","生活区前四排"],["new-life2","生活区后三排"]]},de=!1,be=!1,re,G=[],I=[],tt,ve=-1,At,ot="",Fe=!0,Xe=[],St="dayu.rooms.personal.v1";/^https?:$/.test(location.protocol)&&(m("onLinks").hidden=!1);function te(e){let l=m("toast");(document.querySelector("dialog[open]")||document.body).append(l),H("toast",e),l.hidden=!1,clearTimeout(At),At=setTimeout(()=>l.hidden=!0,3400)}var Te=(e,l="dayu.rooms.1")=>JSON.stringify({schema:l,rows:e},null,2);try{G=He(localStorage.getItem(St)||Te([])),ot=G.at(-1)?.year||""}catch{Fe=!1}function it(){try{localStorage.setItem(St,Te(G)),Fe=!0}catch{Fe=!1}xe()}function xe(){let e=re;if(!e)return;m("alumni").hidden=e.site!=="old"||ue,m("alumni").setAttribute("aria-pressed",String(ae())),H("alumni",ae()?"回到我的标注":"看 2019 级回忆"),m("alumniIntro").hidden=!ae();let l=Array.from(new Set(et().filter(y=>$(y.id)?.b===e.code&&y.year).map(y=>y.year)));l.includes(z)||(z=""),m("drawYear").hidden=!l.length,m("drawYear").replaceChildren(new Option("全部年份",""),...l.map(y=>new Option(y,y))),m("drawYear").value=z;let i=et().filter(y=>!z||y.year===z),n=m("sheetLinks");/^https?:$/.test(location.protocol)&&(n.hidden=!1,n.innerHTML="<span>发群原图</span>"+$t[e.site].map(([y,K])=>'<a href="print/'+y+'.png" target="_blank" rel="noopener">'+K+"</a>").join("")+'<a href="print/'+e.site+'.pdf" target="_blank" rel="noopener">整册 PDF</a>'),m("showBatch").disabled=!I.length,m("backMine").hidden=!ue,m("lookup").placeholder=e.site==="old"?"例如 A303":"例如 XA303",document.querySelectorAll("#sites button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.site===e.site)),m("which").innerHTML=ie.filter(([,y])=>we(y[0]).site===e.site).map(([y,K])=>'<optgroup label="'+y+'">'+K.map(M=>'<option value="'+M+'">'+M+"　"+we(M).name+"</option>").join("")+"</optgroup>").join(""),m("which").value=e.code;let t=m("paper");t.className="tone"+e.group+(t.classList.contains("big")?" big":"");let p=Ye(e),c='<div class="landmarks"><strong>← 左边　'+p.left+"</strong><span>"+p.stance+"</span><strong>右边　"+p.right+" →</strong></div>",j=_e(e)+c+'<div class="roll">'+Ne(e,!0)+"</div>",S=Xt(e)+_e(e)+Ct(e)+'<div class="roll">'+kt(e,!0)+"</div>";t.innerHTML=(de?S:j)+'<div class="bottomInfo"><div><p class="cardText">'+e.note+'</p><p class="legend">'+(de?Mt(e):"虚线牌只分区。点图中编号填写，左右滑动可看放大图。")+'</p></div><div class="whereMap"><b>在校园里的位置　·　左西右东</b>'+vt(e,!0)+"</div></div>",t.classList.toggle("noNumbers",be&&!de),H("styleToggle",de?"看楼正面":"切到简表"),m("hideNo").hidden=de,H("hideNo",be?"显示编号":"隐藏编号");let b=0;for(let y of t.querySelectorAll("[data-id]")){let K=y.dataset.id,M=i.filter(x=>x.id===K||x.id.slice(0,-1)===K);y.onclick=()=>ye(K),y.onkeydown=x=>{(x.key==="Enter"||x.key===" ")&&y.classList.contains("frontCell")&&(x.preventDefault(),ye(K))},M.length&&(b++,y.classList.add("done"),Ve(y,M),y.querySelector(".fill")&&(y.querySelector(".fill").textContent=M.length>1?M.length+" 条":M[0].usage||"已补记"))}let v=t.querySelector(".strip"),N=v.querySelector(".here");N&&(v.scrollLeft=Math.max(0,N.offsetLeft-v.offsetLeft-v.clientWidth*.42)),H("figure",(ue?"汇总 · ":ae()?"校友回忆 · ":"")+"本图记下 "+b+" 格"),m("mine").replaceChildren(),G.forEach((y,K)=>{let M=document.createElement("button"),x=document.createElement("b"),C=document.createElement("span"),O=document.createElement("i");M.className="record",x.textContent=y.id+($(y.id)?.legacy?" · 旧图":""),C.textContent=[y.year,y.usage,y.detail,y.guess?"记不准":""].filter(Boolean).join(" · "),O.textContent="编辑",M.append(x,C,O),M.onclick=()=>{oe($(y.id).b),ye(y.id,K)},m("mine").append(M)}),H("ownCount",G.length?"· "+G.length+" 条":""),H("status",G.length?"记下 "+G.length+" 条":"还没填"),H("notice",Fe?"只保存在当前浏览器。再次点同一格可补不同年份，点下方条目可编辑。":"这个浏览器暂时不能保存。离开页面前请先复制文字或导出文件。");for(let y of["copy","review","json","saveTxt","withMine"])m(y).disabled=!G.length}function oe(e,l=!0){let i=we(e);if(i&&(re=i,xe(),l&&location.hash!=="#"+e))try{history.replaceState(null,"","#"+e)}catch{}}function Wt(e){let l=qe(e),i=we(l),n=$(l);if(i){oe(l);return}if(n){oe(n.b),ye(n.id);return}te("没找到这个编号。可以试试 A303，或选择“补一处没画的”。")}m("which").onchange=e=>oe(e.target.value);m("sites").onclick=e=>{e.target.dataset.site&&oe(e.target.dataset.site==="old"?"A":"XA")};m("paper").onclick=e=>{let l=e.target.closest(".strip a,.locatorBtn");l&&(e.preventDefault(),oe(l.getAttribute("href").slice(1)))};m("locate").onsubmit=e=>{e.preventDefault(),m("lookup").blur(),Wt(m("lookup").value)};q("zoom",()=>{let e=m("paper").classList.toggle("big");H("zoom",e?"还原大小":"放大看图"),e&&te("可左右滑动查看整层")});q("extra",()=>ye(re.code+"+"));q("styleToggle",()=>{de=!de,xe()});q("hideNo",()=>{be=!be,m("paper").classList.toggle("noNumbers",be),H("hideNo",be?"显示编号":"隐藏编号")});function ye(e,l=-1){let i=$(e);if(!i)return;let n=G[l]||{},t=m("editor").elements;m("joinRoom").href="https://jelsonwang.github.io/dayu-campus/join.html?site="+i.building.site+"&room="+encodeURIComponent(i.id)+"#add",ve=l,tt=i.id,H("editorCode",i.id),H("title",i.building.name+" · "+(i.extra?"补画位置":Se(i.f)+(i.label?" "+i.label:""))),H("sub",i.legacy?"这是旧图编号，已另行保留。请注明当年的位置或方向。":i.extra?"请写哪一层、哪个方向，或最靠近图上的哪一格。":l>=0?"编辑这条。其他年份的记录保持原样。":G.some(c=>c.id===i.id)?"这里已填过。可再添一个年份，也可回到下面的列表改原记录。":i.loose?"这格是大致区域。可以连写它有几间、分别作什么用。":"按当时的记忆填。图中编号只用来定位。");let p=ae()?Ae.filter(c=>c.id===i.id&&(!z||c.year===z)):[];m("theirWords").hidden=!p.length,H("theirWords",p.map(c=>[c.year,c.usage+(c.guess?"？":""),c.detail].filter(Boolean).join("　")).join(`
+`)),p.length&&H("sub","下方可另写一条自己的记忆，两份记录分别保留。"),t.year.value=n.year??ot;for(let c of["usage","detail"])t[c].value=n[c]||"";t.guess.checked=!!n.guess,H("editorError",""),m("remove").hidden=l<0,m("remove").textContent="删除这条",m("edit").showModal()}m("editor").onsubmit=e=>{e.preventDefault();let l=e.target.elements,i=Ee({id:tt,year:l.year.value,usage:l.usage.value,detail:l.detail.value,guess:l.guess.checked});if(!i){H("editorError","请写一下班级、用途或位置补充。");return}if(G.some((n,t)=>t!==ve&&JSON.stringify(n)===JSON.stringify(i))){H("editorError","这一条已在下面的列表里。");return}ve>=0?G[ve]=i:G.push(i),ae()&&(se=!1,z="",nt()),ot=i.year,m("edit").close(),it(),te("已记下 "+tt+"，还可以点其他位置")};q("remove",()=>{if(m("remove").textContent!=="确定删除"){H("remove","确定删除");return}ve>=0&&(G.splice(ve,1),m("edit").close(),it())});for(let e of document.querySelectorAll("[data-close]"))e.onclick=()=>e.closest("dialog").close();var lt=()=>["大余中学 · 房间回忆",...ne(G).map(Ue)].join(`
+`);function Bt(){m("out").value=lt(),m("reply").open||m("reply").showModal()}async function jt(){try{await navigator.clipboard.writeText(lt()),m("reply").close(),te("已复制，粘贴到群里就好")}catch{Bt(),m("out").focus(),m("out").select();let e=!1;try{e=document.execCommand("copy")}catch{}e?(m("reply").close(),te("已复制，粘贴到群里就好")):te("浏览器没能复制。请长按选中文字，再点复制。")}}q("review",Bt);q("copy",jt);q("copyAll",jt);function Re(e,l){let i=document.createElement("a"),n=URL.createObjectURL(new Blob([l],{type:"application/octet-stream"}));i.href=n,i.download="大余中学·"+e,document.body.append(i),i.click(),i.remove(),setTimeout(()=>URL.revokeObjectURL(n),2e4)}q("json",()=>Re("房间标注.json",Te(G)));q("saveTxt",()=>Re("房间回忆.txt",lt()));q("csv",()=>Re("房间回忆汇总.csv",mt(I)));q("mergedJson",()=>Re("房间回忆汇总.json",Te(I,"dayu.responses.1")));function Qe(){let e=$e(I);H("stats","共 "+I.length+" 条 · "+new Set(I.map(l=>l.id)).size+" 处 · 同年多种说法 "+e.size+" 组"+(Xe.length?" · 未识别 "+Xe.length+" 行，留在输入框内":"")),m("merged").replaceChildren();for(let l of I){let i=document.createElement("p");i.textContent=Ue(l),e.has(l.id+"|"+l.year)&&(i.className="diff"),m("merged").append(i)}for(let l of["csv","mergedJson","showBatch"])m(l).disabled=!I.length}q("responses",()=>{Qe(),m("merge").showModal()});q("withMine",()=>{I=ne([...I,...G]),Qe()});q("parse",()=>{let e=Ie(m("paste").value);Xe=e.missing,m("paste").value=Xe.join(`
+`),I=ne([...I,...e.rows]),Qe()});q("importer",()=>m("myFile").click());q("readBatch",()=>m("batch").click());for(let e of["myFile","batch"])m(e).onchange=async l=>{let i=l.target,n=[],t=0,p=[];for(let c of i.files)try{if(c.size>4e6)throw Error("文件太大");let j=(await c.text()).replace(/^\uFEFF/,"");if(c.name.toLowerCase().endsWith(".json"))n.push(...He(j));else if(e==="batch"){let S=Ie(j);n.push(...S.rows),p.push(...S.missing)}else t++}catch{t++}i.value="",e==="myFile"?(G=ne([...G,...n]),it()):(I=ne([...I,...n]),p.length&&(Xe=p,m("paste").value+=(`
+`+p.join(`
+`)).trimStart()),Qe()),te("读到 "+n.length+" 条，重复内容已合并"+(t?"。有 "+t+" 个文件无法读取":""))};m("drawYear").onchange=e=>{z=e.target.value,xe()};q("saveView",async()=>{m("saveView").disabled=!0;let e=re;try{let l=await wt(e,et(),z,ae()?"2019 级 · 2022 届":"");Ce&&URL.revokeObjectURL(Ce),Ce=URL.createObjectURL(l),m("preview").src=Ce,m("savePic").download="大余中学·"+e.code+"-"+e.name+"房间标注.png",m("savePic").href=Ce,m("picture").showModal()}catch(l){te(l.message||"暂时不能保存，请先复制发群。")}finally{m("saveView").disabled=!1}});q("showBatch",()=>{I.length&&(se=!1,nt(),ue=!0,z="",m("merge").close(),oe(I.some(e=>$(e.id).b===re.code)?re.code:$(I[0].id).b),te("已显示整理的回复，点保存标注图即可导出。新增记录会保存到个人列表。"))});q("backMine",()=>{ue=!1,z="",xe()});function nt(){try{let e=new URL(location.href);se?e.searchParams.set("year","2019"):e.searchParams.delete("year"),history.replaceState(null,"",e.href)}catch{}}q("alumni",()=>{se=!se,z="",nt(),se&&!Ae.some(e=>e.id.startsWith(re.code))?oe("B"):xe()});function Et(){let e=location.hash.slice(1).toUpperCase();!we(e)&&!$(e)&&(e=se?"B":document.documentElement.dataset.default||"A"),oe(we(e)?e:$(e).b,!1),$(e)&&ye(e)}Et();addEventListener("hashchange",Et)});Yt();})();
+</script>
+</body></html>

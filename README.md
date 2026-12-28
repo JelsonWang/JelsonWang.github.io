@@ -4,7 +4,7 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-本页同步自[项目提交 aee21e84](https://github.com/DayuCampus/dayu-campus/commit/aee21e84e0522a4b31c01909fda46e22a300759c)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 4ae549ad](https://github.com/DayuCampus/dayu-campus/commit/4ae549ad5953b6ec8711c5391aa90c44cea9ad41)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -189,7 +189,7 @@ node verify-views.cjs
 | --- | --- | --- |
 | 自由步行与跳跃 | `npm run build` → `node verify-jump.cjs` → `node verify-controls.cjs real` → `node verify-ui.cjs` | 两校区越低栏、遇高障碍停下、长按连跳、松开落地、横竖屏双指操作，M 切地图、导览时空格暂停 |
 | 场景、道路、地图、楼层 | `npm run build` → `npm test` → `npm run test:ui` | 穿门、上下楼、房号直达、地图定位、横竖屏切换 |
-| 专项互动 | `npm run build` 后按需运行 `npm run test:dining`、`npm run test:wall`、`npm run test:washroom` 或 `npm run test:fireworks` | 正常进入、限制条件、退出和再次进入 |
+| 专项互动 | `npm run build` 后按需运行 `npm run test:neighbors`、`npm run test:dining`、`npm run test:wall`、`npm run test:washroom` 或 `npm run test:fireworks` | 正常进入、限制条件、退出和再次进入 |
 | 签收、存档和人物 | `npm run build` → `npm run roles` → `npm run test:admission` → `npm run test:profile` → `npm run test:players` | 新用户、已有校牌、修改信息、照片留在本机 |
 | 房间图、楼距图 | `npm run rooms` → `npm run test:rooms` 或 `npm run atlas` → `npm run test:atlas` | 房号方向、跨页定位、导入和导出 |
 | 影像册与影片 | `npm run thumbs` → `npm run build` → `npm run guide` → `npm run test:guide`。改分镜另跑 `node film.cjs check` | 看取景和字幕，合成方法见[短片说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#合影和漫游短片) |

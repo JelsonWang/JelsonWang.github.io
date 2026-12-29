@@ -6,7 +6,7 @@
 
 [历次更新](https://dayucampus.github.io/dayu-campus/updates.html) · [贡献记录](https://dayucampus.github.io/dayu-campus/contributors.html) · [校园开放素材](https://dayucampus.github.io/dayu-campus/resources/) · 下载双校区地图、独立模型和场景数据。
 
-本页同步自[项目提交 ca8de3f2](https://github.com/DayuCampus/dayu-campus/commit/ca8de3f27b000507e0c22caebe24e0f3f1486649)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 0038f9ef](https://github.com/DayuCampus/dayu-campus/commit/0038f9ef6258bc7c8b1b938437a5a27721c30ecc)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -124,7 +124,7 @@ npm run build
 
 ### 3 选择创作素材
 
-在 `source/` 运行 `npm run resources` 可以从场景生成[开放素材包](https://github.com/DayuCampus/dayu-campus/blob/main/docs/resources/README.md)。修改地标、楼层、取景点、光照或书本模型后可重新导出。运行 `npm run test:resources` 核对文件、模型和目录显示，运行 `npm run test:explore` 验证时钟、飞行、教室书本和井盖寻物。
+在 `source/` 运行 `npm run resources` 可以从场景生成[开放素材包](https://github.com/DayuCampus/dayu-campus/blob/main/docs/resources/README.md)。修改地标、楼层、取景点、光照或书本模型后可重新导出。运行 `npm run test:resources` 核对文件、模型和目录显示，运行 `npm run test:explore` 验证时钟、飞行、教室书本和井盖寻物。运行 `npm run test:sky` 核对星位、月相、四季和积雪遮挡。运行 `npm run test:weather` 核对天气过渡、降雨、灯光分区、霞光与小屏操作。
 
 | 想做的作品 | 从哪里取材 | 使用方法 |
 | --- | --- | --- |

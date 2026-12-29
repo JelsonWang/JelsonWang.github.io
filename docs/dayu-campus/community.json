@@ -2,6 +2,17 @@
   "schema": "dayu.board.1",
   "entries": [
     {
+      "id": "22b97d5eafc7d30aead7d4fe6d8982d5",
+      "date": "2026-12-29",
+      "type": "note",
+      "alias": "",
+      "year": "",
+      "title": "吃什么",
+      "writtenOn": "2026-12-29",
+      "body": "\n每次下午跑操完之后，都会跟同学一起去吃饭，有的时候去外面吃，有的时候去食堂吃，有的时候跟我回家吃哈哈哈。每次都是问，等下吃什么啊？去哪里吃啊？过了好久了吧，我们再也没有聚在一起吃饭了。",
+      "guess": false
+    },
+    {
       "id": "e9467cf79cb3eb0c85d35b09a5e35cde",
       "date": "2026-12-29",
       "type": "note",

@@ -4,7 +4,9 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-本页同步自[项目提交 87b23688](https://github.com/DayuCampus/dayu-campus/commit/87b23688059e59d33d39eccc53ecf334704f6b0a)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+[校园开放素材](https://dayucampus.github.io/dayu-campus/resources/) · 下载双校区地图、独立模型和场景数据。
+
+本页同步自[项目提交 924b0432](https://github.com/DayuCampus/dayu-campus/commit/924b04324da66d7b98ec7375321b6317c61e4e49)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -121,6 +123,8 @@ npm run build
 <a name="agent-resources"></a>
 
 ### 3 选择创作素材
+
+在 `source/` 运行 `npm run resources` 可以从场景生成[开放素材包](https://github.com/DayuCampus/dayu-campus/blob/main/docs/resources/README.md)。修改地标、楼层、取景点、光照或书本模型后可重新导出。运行 `npm run test:resources` 核对文件、模型和目录显示，运行 `npm run test:explore` 验证时钟、飞行、教室书本和井盖寻物。
 
 | 想做的作品 | 从哪里取材 | 使用方法 |
 | --- | --- | --- |

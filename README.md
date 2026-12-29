@@ -4,7 +4,7 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-本页同步自[项目提交 06da47f4](https://github.com/DayuCampus/dayu-campus/commit/06da47f4e0577d733795abd4626ac46dfde2e74c)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 fde674db](https://github.com/DayuCampus/dayu-campus/commit/fde674db225480c659c9b00f6ac55804ea98ca75)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -189,12 +189,13 @@ node verify-views.cjs
 | --- | --- | --- |
 | 第三人称 | `npm run test:perspective` | 双校区按键和按钮切换、步行与跑跳动作、教室和楼梯避障、坡脚镜头与鞋底落点、小屏按钮位置 |
 | 自由步行与跳跃 | `npm run build` → `node verify-jump.cjs` → `node verify-controls.cjs real` → `node verify-ui.cjs` | 两校区越低栏、遇高障碍停下、长按连跳、松开落地、横竖屏双指操作，M 切地图、导览时空格暂停 |
+| 老校区点球、第一实验楼 | `npm run test:football` → `npm run test:lab` | 球门碰撞、蓄力、复位、手机触控、梯下双向步行与楼层切换 |
 | 场景、道路、地图、楼层 | `npm run build` → `npm test` → `npm run test:ui` | 穿门、上下楼、房号直达、地图定位、横竖屏切换 |
 | 专项互动 | `npm run build` 后按需运行 `npm run test:neighbors`、`npm run test:dining`、`npm run test:wall`、`npm run test:washroom` 或 `npm run test:fireworks` | 正常进入、限制条件、退出和再次进入 |
 | 签收、存档和人物 | `npm run build` → `npm run roles` → `npm run test:admission` → `npm run test:profile` → `npm run test:players` | 新用户、已有校牌、修改信息、照片留在本机 |
 | 房间图、楼距图 | `npm run rooms` → `npm run test:rooms` 或 `npm run atlas` → `npm run test:atlas` | 房号方向、跨页定位、导入和导出 |
 | 影像册与影片 | `npm run thumbs` → `npm run build` → `npm run guide` → `npm run test:guide`。改分镜另跑 `node film.cjs check` | 看取景和字幕，合成方法见[短片说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#合影和漫游短片) |
-| 漫游信箱与共建页 | `npm run build` → `npm run community` → `npm run test:mailbox` → `npm run test:community` | 三个入口共用留言册，限 400 字。测试走模拟收件，勿向真实信箱发样例。 |
+| 漫游信箱与共建页 | `npm run build` → `npm run community` → `npm run test:mailbox` → `npm run test:community` | 三个入口共用留言册。检查整卷、跟写、满格、草稿恢复、剩余 15 分钟提示和计时结束。测试走模拟收件，勿向真实信箱发样例。 |
 
 **常见问题**
 
@@ -539,7 +540,7 @@ git diff --stat c3036ac f8ed15d
 | “我只要一份可用的模型” | 查发行版本和素材许可，核对模型包 | 老校区和新校区分别导入，检查纹理、朝向、比例和署名 |
 | “按这张照片改楼梯” | 先定位校区、楼、年代、相机朝向和层高，读场景与碰撞代码 | 同机位对比，首层能走通，上下楼双向可走，地图和自动路线正确 |
 | “补老班级资料” | 先区分实际房号与哪一届的班号，记录依据 | 保留老记录、推排与考场号，切换年份复查，无私人名单 |
-| “改寄语功能” | 区分界面、投递服务、审核和公开清单。先用模拟信件 | 三个门口同册、400 字上限、投递错误可恢复、审核前不可见 |
+| “改寄语功能” | 区分界面、投递服务、审核和公开清单。先用模拟信件 | 三个门口同册、作文格用满后可删改、投递错误可恢复、审核前不可见 |
 | “批准这封信” | 获得该信的审核授权后按 [AGENTS.md](https://github.com/DayuCampus/dayu-campus/blob/main/AGENTS.md) 和[信箱说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#共建簿与校友留言)操作 | 只处理指定范围，检查公开清单差异与发布结果，不提交原始密封包或私钥 |
 | “已经上传了吗” | 分别查询远端分支、PR、Pages 与 Release | 用实际提交、网址、页面结果和版本号回答，不从本机文件反推线上状态 |
 

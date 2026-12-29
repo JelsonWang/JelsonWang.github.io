@@ -4,7 +4,7 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-本页同步自[项目提交 ee9f3fa1](https://github.com/DayuCampus/dayu-campus/commit/ee9f3fa18312a2897fd5075b30c0cc8fe7e38d0d)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 38b6624d](https://github.com/DayuCampus/dayu-campus/commit/38b6624dc6ea82858788fe10321e9f2cc9af7610)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 

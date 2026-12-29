@@ -6,7 +6,7 @@
 
 [历次更新](https://dayucampus.github.io/dayu-campus/updates.html) · [贡献记录](https://dayucampus.github.io/dayu-campus/contributors.html) · [校园开放素材](https://dayucampus.github.io/dayu-campus/resources/) · 下载双校区地图、独立模型和场景数据。
 
-本页同步自[项目提交 0038f9ef](https://github.com/DayuCampus/dayu-campus/commit/0038f9ef6258bc7c8b1b938437a5a27721c30ecc)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 cb06cc7e](https://github.com/DayuCampus/dayu-campus/commit/cb06cc7e5f44bc6362883328672ff2ca54b940cf)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -124,7 +124,7 @@ npm run build
 
 ### 3 选择创作素材
 
-在 `source/` 运行 `npm run resources` 可以从场景生成[开放素材包](https://github.com/DayuCampus/dayu-campus/blob/main/docs/resources/README.md)。修改地标、楼层、取景点、光照或书本模型后可重新导出。运行 `npm run test:resources` 核对文件、模型和目录显示，运行 `npm run test:explore` 验证时钟、飞行、教室书本和井盖寻物。运行 `npm run test:sky` 核对星位、月相、四季和积雪遮挡。运行 `npm run test:weather` 核对天气过渡、降雨、灯光分区、霞光与小屏操作。
+在 `source/` 运行 `npm run resources` 可以从场景生成[开放素材包](https://github.com/DayuCampus/dayu-campus/blob/main/docs/resources/README.md)。修改地标、楼层、取景点、光照或书本模型后可重新导出。运行 `npm run test:resources` 核对文件、模型和目录显示，运行 `npm run test:explore` 验证时钟、飞行、教室书本和井盖寻物。运行 `npm run test:sky` 核对星位、月相、四季和积雪遮挡。运行 `npm run test:weather` 核对天气过渡、降雨、灯光分区、霞光与小屏操作。运行 `npm run test:stations` 校对气象站读数、风杯、邻近坡道和教室与钟楼的指针。
 
 | 想做的作品 | 从哪里取材 | 使用方法 |
 | --- | --- | --- |
@@ -159,6 +159,7 @@ npm run build
 | 树木、花坛、光线和材质 | [oldGarden.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/oldGarden.js)、[flowerBeds.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/flowerBeds.js)、[art/petals.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/art/petals.js)、[materials.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/materials.js)、[render.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/render.js) | 树干不能挡门，花冠不能穿楼。沿用已有材质和批量渲染方式，远看与近看都要检查。 |
 | 食堂、卫生间、城墙等独立场景 | [diningPlan.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/diningPlan.js)、[canteen.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/canteen.js)、[washroomPlan.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/washroomPlan.js)、[fortPlan.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/fortPlan.js) | 先查平面参数，再追踪绘制、通行和互动逻辑。单改模型可能留下看不见的墙。 |
 | 房号、班牌和跨年级回忆 | [catalog.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/rooms/catalog.js)、[doors.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/rooms/doors.js)、[memories.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/rooms/memories.js)、[homerooms.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/rooms/homerooms.js) | 房号保持稳定。回忆、考场号和推排班牌分别维护。新校区有确证才写入 `confirmed`。 |
+| 可复用的校园物件 | [素材说明](https://github.com/DayuCampus/dayu-campus/blob/main/source/resources/README.md)、[模型入口](https://github.com/DayuCampus/dayu-campus/blob/main/source/resources/models.js)、[设施与角色参数](https://github.com/DayuCampus/dayu-campus/blob/main/source/resources/modelData.js) |
 | 签收、校牌、人物和信箱 | [people/](https://github.com/DayuCampus/dayu-campus/tree/main/source/people/)、[roles/](https://github.com/DayuCampus/dayu-campus/tree/main/source/roles/)、[community/](https://github.com/DayuCampus/dayu-campus/tree/main/source/community/)、[controls.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/controls.js) | 兼容已有本机存档。用样例数据和模拟投递，检查键鼠、触屏、返回与重开。 |
 
 #### 示例 · 为白玉兰调整镜头
@@ -191,6 +192,7 @@ node verify-views.cjs
 
 | 范围 | 在 `source/` 运行 | 人工复核 |
 | --- | --- | --- |
+| 人物外观与校园日常 | `npm run test:fitting` → `npm run test:schoolmates` → `npm run test:cats` → `npm run test:after-class` | 校牌预览、分辨率、同层对话、路线与交互退出 |
 | 第三人称 | `npm run test:perspective` | 双校区按键和按钮切换、步行与跑跳动作、教室和楼梯避障、坡脚镜头与鞋底落点、小屏按钮位置 |
 | 自由步行与跳跃 | `npm run build` → `node verify-jump.cjs` → `node verify-controls.cjs real` → `node verify-ui.cjs` | 两校区越低栏、遇高障碍停下、长按连跳、松开落地、横竖屏双指操作，M 切地图、导览时空格暂停 |
 | 开盖与投纸团、独立班级桶 | `npm run test:paper` → `npm run preview:bin` | 桶盖与桶沿碰撞、手边轨迹、五投计分、手机瞄准与独立红桶模型预览 |

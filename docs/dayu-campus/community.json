@@ -2,6 +2,27 @@
   "schema": "dayu.board.1",
   "entries": [
     {
+      "id": "bc601e2d066cf2d5cacc11608ff8b925",
+      "date": "2026-12-30",
+      "type": "note",
+      "alias": "",
+      "year": "",
+      "title": "操场漫步",
+      "writtenOn": "2026-12-30",
+      "body": "记得每次晚自习下课都会和同桌在操场、道源书院散步，在一块谈天谈地，除了学习的压力还有对未来的憧憬",
+      "guess": false
+    },
+    {
+      "id": "d8860d8f31971162ac34c93a9f87c3bd",
+      "date": "2026-12-30",
+      "type": "note",
+      "alias": "",
+      "year": "",
+      "writtenOn": "2026-12-29",
+      "body": "都是余中的学姐学长，只有我是24年余初的嘛",
+      "guess": false
+    },
+    {
       "id": "072ce31cb9215c11b23122d1919fcb6c",
       "date": "2026-12-29",
       "type": "note",

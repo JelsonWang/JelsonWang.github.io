@@ -4,9 +4,9 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-[校园开放素材](https://dayucampus.github.io/dayu-campus/resources/) · 下载双校区地图、独立模型和场景数据。
+[历次更新](https://dayucampus.github.io/dayu-campus/updates.html) · [贡献记录](https://dayucampus.github.io/dayu-campus/contributors.html) · [校园开放素材](https://dayucampus.github.io/dayu-campus/resources/) · 下载双校区地图、独立模型和场景数据。
 
-本页同步自[项目提交 924b0432](https://github.com/DayuCampus/dayu-campus/commit/924b04324da66d7b98ec7375321b6317c61e4e49)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 ca8de3f2](https://github.com/DayuCampus/dayu-campus/commit/ca8de3f27b000507e0c22caebe24e0f3f1486649)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -137,7 +137,7 @@ npm run build
 
 程序遵循 [MIT](https://github.com/DayuCampus/dayu-campus/blob/main/LICENSE)。作者原创的模型、渲染图和影片按 [CC BY 4.0](https://github.com/DayuCampus/dayu-campus/blob/main/LICENSE-ASSETS.md) 使用，改编需说明变化。校徽、校名题字、第三方影像、校友文字和个人资料的授权范围各异，使用前请逐项核对。可按实际作品修改下面的署名。
 
-> 场景取自《大余中学 · 双校区漫游》，JelsonWang、HankQuan669 及项目贡献者。[项目原址](https://github.com/DayuCampus/dayu-campus) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。本作改动了镜头与灯光。
+> 场景取自《大余中学 · 双校区漫游》，JelsonWang、HankQuan669、Simuluv 及项目贡献者。[项目原址](https://github.com/DayuCampus/dayu-campus) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。本作改动了镜头与灯光。
 
 #### 示例 · 用现有模型拍一张校园明信片
 

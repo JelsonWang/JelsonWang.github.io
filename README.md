@@ -4,7 +4,7 @@
 
 **[校园主仓库](https://github.com/DayuCampus/dayu-campus) · [在线漫游](https://dayucampus.github.io/dayu-campus/) · [校园共创](https://dayucampus.github.io/dayu-campus/cooperate.html) · [最新协议](https://github.com/DayuCampus/dayu-campus#workflow) · [代码审阅](https://github.com/DayuCampus/dayu-campus/pulls)**
 
-本页同步自[项目提交 671c6fdb](https://github.com/DayuCampus/dayu-campus/commit/671c6fdbfccd73ee8bc804cc0a9cc40aa2b16a2a)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 f70658be](https://github.com/DayuCampus/dayu-campus/commit/f70658beb7ff1822861979648806619a2daf3c99)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -244,7 +244,7 @@ gh pr create --repo DayuCampus/dayu-campus --base main --head feat/old-magnolia-
 交付位置　　　　本地成品或补丁路径、基线提交号、工作分支、PR 链接
 ```
 
-公开前检查暂存区和附图。保留贡献者署名，移除私聊、未授权照片、真实校牌、私人标注、来信和凭据。日常创作无需维护者的私钥。发布清单、收件配置、`docs/community.json` 和已签名的页面由维护者按各自流程更新。
+公开前检查暂存区和附图。保留贡献者署名，移除私聊、未授权照片、真实校牌、私人标注、来信和凭据。日常创作无需维护者的私钥。发布清单、收件配置、`docs/community.json`、`docs/community-folded.json` 和已签名的页面由维护者按各自流程更新。
 
 [回到共创指南开头](#agent-sop) · [阅读投稿规则](https://github.com/DayuCampus/dayu-campus/blob/main/CONTRIBUTING.md) · [查看现有 PR](https://github.com/DayuCampus/dayu-campus/pulls)
 

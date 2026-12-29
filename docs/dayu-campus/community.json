@@ -2,6 +2,17 @@
   "schema": "dayu.board.1",
   "entries": [
     {
+      "id": "e9467cf79cb3eb0c85d35b09a5e35cde",
+      "date": "2026-12-29",
+      "type": "note",
+      "alias": "依赖感.",
+      "year": "",
+      "title": "越来越好！",
+      "writtenOn": "2026-12-29",
+      "body": "见字如晤，再次看到信时不知道你身处何方，也不知道心愿是否已经实现。但还是祝你越来越好，越来越独立，不依赖任何人，不放弃自己！",
+      "guess": false
+    },
+    {
       "id": "94f99a4f9936b2dc017c1db70a91c315",
       "date": "2026-12-29",
       "type": "note",

@@ -1,4 +1,17 @@
 {
   "schema": "dayu.board.1",
-  "entries": []
+  "entries": [
+    {
+      "id": "fbcda13971bb236e83a134a284cd60b1",
+      "date": "2026-12-31",
+      "type": "note",
+      "alias": "Carbon",
+      "year": "2019",
+      "title": "〔黄色便签〕",
+      "writtenOn": "2026-12-31",
+      "shot": "c1.0.-82n.1x.-g3l.-1hg.-2cy.58w.f1x.c291b.t5.0.3.1.0.0.0.0.0.0.go",
+      "body": "雨后的操场总是湿漉漉的，觉得空气中有股西瓜味，又有人说是土腥，我喜欢这种味道，喜欢南方缠绵的雨，像我的思绪，像回忆中幸福与痛苦交织的苦咖啡。",
+      "guess": false
+    }
+  ]
 }

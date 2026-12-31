@@ -2,6 +2,50 @@
   "schema": "dayu.board.1",
   "entries": [
     {
+      "id": "e8d7894679c1d8f05cbe72710be09fe6",
+      "date": "2026-12-31",
+      "type": "note",
+      "alias": "",
+      "year": "2026届",
+      "title": "〔青色便签〕",
+      "writtenOn": "2026-12-31",
+      "body": "我想吃天子开的麻辣厂做的麻辣，我还记得能做很多麻辣。下次我买麻辣去见天子吧",
+      "guess": false
+    },
+    {
+      "id": "2acdbed2d3190883ba05343a4da7036a",
+      "date": "2026-12-31",
+      "type": "note",
+      "alias": "匿名",
+      "year": "21",
+      "title": "〔绿色便签〕",
+      "writtenOn": "2026-12-30",
+      "body": "好可惜当时沉浸在学习中，没有多留点时间抬头看看周围的大家。",
+      "guess": false
+    },
+    {
+      "id": "d62bc6f0dadf84d2eaf489eda639d007",
+      "date": "2026-12-31",
+      "type": "note",
+      "alias": "",
+      "year": "",
+      "title": "〔红色便签〕",
+      "writtenOn": "2026-12-31",
+      "body": "或许，我从没想过，那一句再见也许是最后一面。",
+      "guess": false
+    },
+    {
+      "id": "4f641e0b449f4d5ee3f54700596e9575",
+      "date": "2026-12-31",
+      "type": "note",
+      "alias": "",
+      "year": "",
+      "title": "〔黄色便签〕",
+      "writtenOn": "2026-12-31",
+      "body": "人们总说苦难是文学的温床，其实回忆也是，淡忘掉苦难后的回忆也是。",
+      "guess": false
+    },
+    {
       "id": "3e4b8fb5920ce5e6901cc8338f846f0b",
       "date": "2026-12-30",
       "type": "note",

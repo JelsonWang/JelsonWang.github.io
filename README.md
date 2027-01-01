@@ -8,7 +8,7 @@
 
 下载双校区地图、取景插画、独立模型和场景数据。
 
-本页同步自[项目提交 da22677d](https://github.com/DayuCampus/dayu-campus/commit/da22677d5126ac920921030e00d1928fe0cb7c4f)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
+本页同步自[项目提交 52fa2c8b](https://github.com/DayuCampus/dayu-campus/commit/52fa2c8b26b9a19a89edd6a9e6cc8ad111f87c5a)。动手前查阅[固定仓库记录](https://api.github.com/repositories/1513808898)并核对最新主线。若本页与主仓库规则不同，使用主仓库最新版本。
 
 [开工和素材](#agent-sop) · [跨设备](#agent-connect) · [旧版资料](#workflow-legacy) · [合并](#workflow-merge) · [撤回](#workflow-recovery) · [地址变更](#workflow-move)
 
@@ -41,6 +41,7 @@
 
 | 你正在改 | 哪些地方要一起看 |
 | --- | --- |
+| 主站新增页面或资源 | 核对[旧网址生成范围](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/legacy.cjs)。站点地图 `sitemap.xml` 只在主站发布，旧址的 `robots.txt` 继续引用主站地址。更新 [兼容测试](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/test-legacy.cjs) 后连同新文件一起暂存，再从仓库根目录运行 `node source/release/test-legacy.cjs --staged`。 |
 | 道路、楼层、房间、校门 | 将模型、可走高度、障碍、导览和传送点一起校准。保留房号、视点 ID 和旧网址。核对[分层图](https://github.com/DayuCampus/dayu-campus/blob/main/source/rooms/catalog.js)与现场的方向。改动会影响取景时重绘对应视点，查看竖屏。构建会从两校场景自动更新[纸条纪念图底图](https://github.com/DayuCampus/dayu-campus/blob/main/source/meet/print-map.cjs)，有变化就带上 `source/meet/floors.json`。 |
 | 黑板、石板、预置板书 | 对照 [interior.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/interior.js)、[brushDesk.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/brushDesk.js) 与 [pen/store.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/pen/store.js) 的板面编号。改位置或朝向时沿用原编号，新增编号同步更新校验、导入和[同游消息](https://github.com/DayuCampus/dayu-campus/blob/main/source/meet/wire.js)。4.2.0 新校区每层三间教室，每间各有 `left`、`right` 两面黑板。旧版各层尾号 04 至 06 的房间已退出场景，保留这些键的读写和备份能力，不要把旧笔迹分配给其他房间。原板书初次显示，擦过的内容重开后保持擦除。个人存档和房间共写分开，退出时由本人决定保留或合并，水迹按时间淡出。 |
 | 萤竹楼阅览室、图书馆小亭 | [阅览室临街立面](https://github.com/DayuCampus/dayu-campus/blob/main/source/readingFront.js)只在老校区一楼。两端楼梯、卫生间外侧仍开放，靠阅览室的木纹铁门常锁。两侧进出都走中间玻璃门。移动书架时检查六组家具、书和碰撞边界，尤其从东梯回看隔墙。改墙、玻璃和门须同步改 [行走路线](https://github.com/DayuCampus/dayu-campus/blob/main/source/rooms/doors.js)、高度、碰撞和[视点](https://github.com/DayuCampus/dayu-campus/blob/main/source/viewpoints.js)。[图书馆庭院](https://github.com/DayuCampus/dayu-campus/blob/main/source/oldGarden.js)的石桌只在西侧樟树下，小亭前是通道。 |
@@ -51,6 +52,7 @@
 | 教室亮灯、人物和道具 | [灯光](https://github.com/DayuCampus/dayu-campus/blob/main/source/light.js)与[室内范围](https://github.com/DayuCampus/dayu-campus/blob/main/source/bounce.js)要覆盖两校所有教学区和特殊层高。移动的人物按自身位置采光，复用 [渲染器](https://github.com/DayuCampus/dayu-campus/blob/main/source/render.js) 的灯光信息。新增独立人物检查 `field.actor`，避免遗漏人物、书本和风扇，也别把窗外一同提亮。 |
 | 丽泽楼外廊、穿堂和双梯 | [school.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/school.js) 的横梁和 [lizePorch.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/lizePorch.js) 的廊柱共用 [decks.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/decks.js) 的教室轴线。一到四楼每侧两根梁下柱、一根开间交界柱，五楼沿用退台拱廊。调整开间时同步校对柱脚碰撞、壁灯、中央办公室和二楼梯口。用 `node verify-levels.cjs all` 核对实体柱和东西通行，再从楼下仰看、四楼朝两端看。 |
 | 隐藏 NPC | [漫游](https://github.com/DayuCampus/dayu-campus/blob/main/source/app.js)和[相机](https://github.com/DayuCampus/dayu-campus/blob/main/source/meet/lens.js)共用 `Viewer.hideNPCs`，默认关闭隐藏，切校区不重置。不写入校牌、浏览器偏好或联机协议。新角色接入[渲染器](https://github.com/DayuCampus/dayu-campus/blob/main/source/render.js)时同步检查模型、影子、随身物、字幕、声音、互动和特写让位。保持 `roomActors`、玩家和独立剧情的角色各自控制。公开风景不带本机同学。 |
+| 道源书院与新校区铺地 | [尺寸](https://github.com/DayuCampus/dayu-campus/blob/main/source/dimensions.js)里书院地板按萤竹楼四层层高之和定位。[山坡断面](https://github.com/DayuCampus/dayu-campus/blob/main/source/data.js)西、北、东侧从院墙到环山路、环山路到山脚水泥步道内缘分别放坡，西侧水泥护坡沿阶席延伸至坡脚，西北角与砖墙端面齐平，北侧院墙下用 80 × 40 厘米黄泥砖立墙，弯道按[道路半径和东园挡墙](https://github.com/DayuCampus/dayu-campus/blob/main/source/academyRoad.js)逐断面计算，正面 C 沿用台阶断面。[折返梯](https://github.com/DayuCampus/dayu-campus/blob/main/source/newPlan.js)按栏杆轮廓裁去梯内草地，栏外保持原坡。山脚[水泥步道与月季](https://github.com/DayuCampus/dayu-campus/blob/main/source/roseWalk.js)共用路缘偏移，步道宽 5 米、高出路面 20 厘米，单排月季沿线每 0.8 米一株，在两处梯口断开。调整办公楼后直道时同步核对 crossZ、横路宽度、导览和坡脚。调整坡度时一起核对环山路、正面台地、北梯和东北梯的栏外土坡。原白色大理石场地与芷宾楼前广场共用 `plazaPaving` 和 `paving`。沿用原地点与存档编号，旧步行高度与原山坡断面吻合时按新坡面恢复，再检查碰撞。 |
 | 新校区生活区及校外道路 | [道路坐标](https://github.com/DayuCampus/dayu-campus/blob/main/source/fitnessPlan.js)、[生活区](https://github.com/DayuCampus/dayu-campus/blob/main/source/newPlan.js)、[地形和步行边界](https://github.com/DayuCampus/dayu-campus/blob/main/source/world.js)与[实体](https://github.com/DayuCampus/dayu-campus/blob/main/source/new.js)要一起核对。房屋中心在步行范围外，墙角也可能伸进来。用 `wall` 显式登记碰撞，运行 `npm test` 检查荣兴路、庾岭大道、台阶和宿舍通行。 |
 | 捏脸、校服、角色动作 | [profile.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/profile.js) 的 `lookKeys` 顺序和各选项下标同时用于旧校牌、角色包和联机。保留原值，扩展时给旧记录默认值，改传输格式要校验新旧消息。访客和持牌同学都用 [issue.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/issue.js) 的同一套捏脸界面。检查加入前、加入后、取消、恢复、另一端看到的样子。临时装扮不改校牌，不传证件照。 |
 | 联机、纸条、合影 | [同游面板](https://github.com/DayuCampus/dayu-campus/blob/main/source/meet/desk.js) 连接链接邀请、面对面配对和局域网。保留免注册直入。两端分别试接收、拒绝和断开。验证同一机位能各自走动、按快门和选昵称。传纸条只在房间内流转，投稿只送选中的一张文字和纸色。改入口同步[图文教程](https://github.com/DayuCampus/dayu-campus/blob/main/docs/together/index.html)及离线版。 |
@@ -66,6 +68,8 @@
 | 抽读、长信与采影附件 | 首次信箱显示作者信，附信只从信末一行打开，旧附信网址先到作者信。两封都不进[抽信](https://github.com/DayuCampus/dayu-campus/blob/main/source/community/draw.cjs)。白底长图与阅读页共用 [ChatGPT 字标](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/chatgpt.svg)。综合抽取每七篇五人两笺。抽信、共建簿与[等候轮换](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/turn.cjs)只共享本机编号及进度 `dayu.letter.rotation.v1`，不可存正文或姓名。无 `dayu-draw` 的旧沙盒和只读环境保留当前会话去重。标识只给随项目发布的原创，按署名无法识别来源。[随信附件](https://github.com/DayuCampus/dayu-campus/blob/main/source/community/special.js)指向 [field/](https://github.com/DayuCampus/dayu-campus/tree/main/docs/field/)，更新纪念册时同步核对封面、点号、标尺、表格和手机查点。网页按需载入 [画笺缩略图](https://github.com/DayuCampus/dayu-campus/tree/main/docs/mobile/album/)，单文件只带精选图。换图后先运行 `node release/previews.cjs --cards`，再构建、签发，检查在线轮换及离线回退。信箱、共建页都要试长图和下载。 |
 | 审核来信 | 仅在维护者要求审稿时查收。主站与旧议题可用 `inbox` 列回执，Formspree 需[另查转寄](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#forwarded-review)。按渠道核对，已撤回和重复件不收录。测试用模拟数据，不将邮箱转寄、私钥、原稿或收件目录放进仓库。 |
 | 校友回忆、等候小笺、画笺 | 保留 [memoir.json](https://github.com/DayuCampus/dayu-campus/blob/main/source/community/memoir.json) 的条目编号、原意与出处。记录可公开的摘录，私人原稿和原照留在仓库外。校友文字和 ChatGPT 原创分开署名。[等候选集](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/keepsakes.cjs)按每 2 至 3 则真人内容配 1 则 AI 小笺。[篇章](https://github.com/DayuCampus/dayu-campus/blob/main/source/community/chapters.cjs)按稳定编号分组，每条原文归到一章。[小笺](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/ai-notes.json)与[等候组](https://github.com/DayuCampus/dayu-campus/blob/main/source/people/leaf-ids.cjs)都只在末尾追加，每组按次序使用两张小笺，其余仅参与信箱抽取。保留旧编号、顺序及本机进度 `dayu-reading-v1`。轮换队列只存序号，键为 `dayu-rotation-v2`。签收页与沙盒漫游共用进度，慢读不消耗轮次。网页版按需加载插画，单文件保留内嵌选图。不能把校友的话改写成 AI 短笺或反过来署名。同步检查漫游等待页、信箱和[画笺](https://github.com/DayuCampus/dayu-campus/blob/main/source/postcards/README.md)。画作标明取景依据，不用插画替代实景证据。 |
+| 快捷布局、小地图与画质 | 左上角地点卡和 M 直达地图，底栏保留手机与拍照。改动后测试缩放、回中、全屏与返回，检查 Tab、O、输入框、Esc 和指针锁定。自动画质只在走动或转向时采样，尊重用户手选。画质与场景动效分别保存在 `dayu.control.v1` 的 `graphicsQuality` 和 `sceneMotion` 中，缺省为自动。手机动画另存。 |
+| 同游入座、相机与机位 | 对照人物、座位与同游消息，分别测朝向相反的教室和长椅。移动时以走路位置为准，坐下后用座位坐标与朝向。检查后置取景、手机翻转、CCD 移动、单反固定走位、同伴站位和导出。机位图和取景按键都留在照片以外。 |
 | 校园手机、布局、跨校骑行 | [手机](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/phone.js)与[应用](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/apps.js)复用 [app.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/app.js) 的动作、地点、校牌和信箱。改原按钮或对话框时同步检查手机、热键与原界面。联机人数来自 `friendsBtn` 的 `data-count`。在设置里取消修改人物应回到手机设置。布局仍存 `dayu.control.v1`，无 `pocket` 为默认快捷布局，`full` 只留手机，`classic` 保留原界面。`pocketMotion` 未设置或为 `true` 时默认播放，`false` 保留旧版主动关闭的选择，`auto` 才跟随系统和定点模式。用系统减少动画的设备同时检查默认展开、骑行、切到跟随系统、一键开启及回访。同时维护 [controls.js](https://github.com/DayuCampus/dayu-campus/blob/main/source/controls.js) 和 [启动页](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/launcher.js) 的设置过滤。不要改写旧校牌、落脚点、板书、图库或草稿。 |
 | 手机外壳、桌面与动画 | [金属边框](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/case.js)与[外壳样式](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/case.css)共享 `--depth` 和圆角半径。竖屏用整机，电脑左右各半，围绕同一根轴翻折。动画结束后隐藏侧面，保留静态底沿。改动画时一起看侧键、半展开上沿、减少动态效果和横竖屏切换。[应用图标](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/icons.js)使用局部 SVG 编号。天气图形随 [校园时钟](https://github.com/DayuCampus/dayu-campus/blob/main/source/campusClock.js) 的 `data-glyph` 更新，无需再起计时器。 |
 | 公告栏、玩法与采影 | [两校公告牌](https://github.com/DayuCampus/dayu-campus/blob/main/source/bulletin/stand.js)共用[内容](https://github.com/DayuCampus/dayu-campus/blob/main/source/bulletin/content.cjs)和[阅读窗口](https://github.com/DayuCampus/dayu-campus/blob/main/source/bulletin/desk.js)。走近要能点、按 E，也要能在触屏上看清。查阅更新、贡献、玩法、待补点和拍摄指南时保留原漫游现场。点位取自 [采影册](https://github.com/DayuCampus/dayu-campus/blob/main/docs/field/index.html)，沿用老区 O、新区 N 编号。改入口、玩法或点位时，同步说明、引导和关联测试。标准版、轻量版与离线文件都要能读。 |
@@ -73,7 +77,7 @@
 | 更新文案与保存 | [UPDATES.md](https://github.com/DayuCampus/dayu-campus/blob/main/UPDATES.md) 同时生成漫游内的公告和[独立更新页](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/updates.cjs)。每次更新用简短标题和具体的校园小事，把变化、入口和旧版影响讲清。可以有玩笑、有感情。轻量版也写给回来逛的人看。保留旧版号和原有事实，跳号趣闻写清没有发行包。试搜完整版本号、跨筛选多选、单张、逐张和长图，检查最窄竖屏、最长记录和离线保存。 |
 | 贡献与隐私 | GitHub 自动留存提交，发布前按[发布说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#维护发布)核对贡献快照。照片、视频、灵感和其他素材请到 QQ 群 1141948197 用纯文字写明贡献、来源、许可及署名。非代码致谢按本人意愿写入 [thanks.json](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/thanks.json)，同步核对更新、公告栏、网页和仓库。安全反馈只写已处理的类别与获准的署名，私信、地址、原始报告和可操作的细节不公开。 |
 | 导入、本地空间和联网 | 照片先查[格式与尺寸](https://github.com/DayuCampus/dayu-campus/blob/main/source/photo-transfer/inspect.js)，另查压缩包条目数与解压总量。保留原存档，优先清理可重取的缓存，写入失败要能重试。跨窗口消息核对来源和当前场景。密钥保存在仓库外。联机要试过期邀请、移出后重邀、访客权限与拒绝，信箱用隔离数据验证。 |
-| 手机资料馆、地图与壁纸 | 新漫游向启动页发送 `dy:pocket` 后才收起页签。宿主回送 `dy:books`，仅允许当前漫游用 `dy:book` 打开已有页签和版本窗口。旧宿主与独立页保留网站链接。地图使用校内现有定位，跨校按[方向分别画线](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/ride.js)，去新校区 22 分钟、回老校区 24 分钟，均沿用参考图作漫游示意。到达复用老校区 `east` 与新校区 `main`，取消时保留原位置。更换画笺 O01 或 N124 后运行 `node pocket/wallpaper.cjs` 并提交 `source/pocket/` 中对应的 WebP。[统一样式](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/styles.cjs) 同时供 `dev.cjs` 和 `build.cjs` 使用。壁纸和应用样式随场景分段加载，不能放进轻量签收页的首屏。 |
+| 手机资料馆、地图与壁纸 | 新漫游向启动页发送 `dy:pocket` 后才收起页签。宿主回送 `dy:books`，仅允许当前漫游用 `dy:book` 打开已有页签和版本窗口。旧宿主与独立页保留网站链接。地图使用校内现有定位，跨校按[方向分别画线](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/ride.js)，去新校区 22 分钟、回老校区 24 分钟，均沿用参考图作漫游示意。到达复用老校区 `east` 与新校区 `main`，取消时保留原位置。骑行动画覆盖到目标校门首帧，跳过、关闭动画也不要再放一段加载动画。更换画笺 O01 或 N124 后运行 `node pocket/wallpaper.cjs` 并提交 `source/pocket/` 中对应的 WebP。[统一样式](https://github.com/DayuCampus/dayu-campus/blob/main/source/pocket/styles.cjs) 同时供 `dev.cjs` 和 `build.cjs` 使用。壁纸和应用样式随场景分段加载，不能放进轻量签收页的首屏。 |
 | 按钮、下拉框、弹窗、键鼠 | 原生选项和选中项都要有文字、前景色和底色。通用样式见 [choices.css](https://github.com/DayuCampus/dayu-campus/blob/main/source/art/choices.css)。检查浅色、深色、系统高对比度和 320 像素窄屏。新弹窗加入[文字检查](https://github.com/DayuCampus/dayu-campus/blob/main/source/verify-labels.cjs)，手动看一下选中字形。退出面板后验证鼠标跟随、焦点和触屏控制。 |
 
 **后来的共建者也请更新这里。** 改了共享编号、存档格式、联机字段、构建入口、素材来源或验证方法，就随同一份 PR 更新受影响的行和下方命令。写明旧版如何继续用、哪些文件要一起生成、用什么路径能复现。普通场景微调写在 PR 里即可。涉及发布签名或收件服务的操作由有相应授权的维护者按[发布说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md)处理。
@@ -170,6 +174,19 @@ npm run build
 - 调场景时可用同目录的 `老校区·快速检查.html`。它跳过个人资料流程。要验收签收、存档、人物或信箱时，请回到上面的完整入口。
 - 修改源码后重新构建并刷新本地成品。打开线上链接或仓库里的 `docs/scene.html` 看到的是已经发布的内容。若新旧画面一样，先核对实际打开的文件、构建输出目录和最近一次命令的退出状态。
 
+#### 本地测试布局
+
+在 `source/` 里运行下列命令。两者都用临时浏览器，输出只在 `captures/` 下，浏览器标签页标有「本地测试」。
+
+| 要检查什么 | 命令 | 本地入口 |
+| --- | --- | --- |
+| 玩家默认看到的快捷布局、左上角地图、实际按钮位置 | `node dev.cjs --quick` | `captures/dev-quick.html`，截图 `quick.jpg` 和 `quick-map.jpg` |
+| 老脚本按固定按钮找楼、切楼层、定位镜头 | `node dev.cjs` | `captures/dev.html`，使用经典布局 |
+
+写自动化时，给 `dev.cjs` 的 `run` 传入 `{layout:'quick'}` 可测试快捷布局，省略时保留经典布局。测试页分开保存操作偏好，别把经典布局的定位截图当成新版界面。调整入口、视野和控件后，重新构建，在完整单文件上用键鼠和触屏各走一遍。给玩家看的截图用完整入口或明确标注的快捷布局预览。
+
+开发页带有场景定位工具，只供本地调试。勿把 `captures/` 打进离线包、局域网包或网站，也不要为了跑老脚本而改玩家的默认布局和存档。发布前用 `node verify-experience.cjs` 检查完整单文件。
+
 <a name="agent-resources"></a>
 
 ### 3 选择创作素材
@@ -248,7 +265,8 @@ node verify-views.cjs
 | 第三人称 | `npm run test:perspective` | 双校区按键和按钮切换、步行与跑跳动作、教室和楼梯避障、坡脚镜头与鞋底落点、小屏按钮位置 |
 | 自由步行与跳跃 | `npm run build` → `node verify-jump.cjs` → `node verify-controls.cjs real` → `node verify-ui.cjs` | 两校区越低栏、遇高障碍停下、长按连跳、松开落地、横竖屏双指操作，M 切地图、导览时空格暂停 |
 | 开盖与投纸团、独立班级桶 | `npm run test:paper` → `npm run preview:bin` | 桶盖与桶沿碰撞、手边轨迹、五投计分、手机瞄准与独立红桶模型预览 |
-| 老校区点球、第一实验楼 | `npm run test:football` → `npm run test:lab` | 球门碰撞、蓄力与仰角、短轨迹、复位、手机触控、梯下双向步行与楼层切换 |
+| 双校区点球、第一实验楼 | `npm run test:football` → `npm run test:lab` | 两端各自复位、进球礼花、减少动态、球门碰撞、蓄力与仰角、短轨迹、手机触控、梯下双向步行与楼层切换 |
+| 书院山坡与台阶 | `node verify-new.cjs` | 核对直道、步道净宽和高差、月季株距、北墙尺寸和碰撞、三侧直坡和两个弯道的完整断面、院基标高、梯内净空与栏外土坡、双向通行与自动路线 |
 | 场景、道路、地图、楼层 | `npm run build` → `npm test` → `npm run test:ui` | 穿门、上下楼、房号直达、地图定位、横竖屏切换 |
 | NPC 显隐 | `npm run build` → `npm run test:npcs` → `npm run test:cats` → `node verify-club.cjs` | 电脑与触屏初始显示，漫游、相机和跨校区状态一致，关闭后不留影子、字幕与猫叫，重开照常显示 |
 | 专项互动 | `npm run build` 后按需运行 `npm run test:neighbors`、`npm run test:dining`、`npm run test:wall`、`npm run test:washroom` 或 `npm run test:fireworks` | 正常进入、限制条件、退出和再次进入 |
@@ -260,13 +278,14 @@ node verify-views.cjs
 | 审稿渠道 | `npm run test:inbox` | 模拟主站、旧议题、邮箱密封件的缺失、跨渠道重复与撤回，从来稿中分离控制信息。不需要真实凭据。 |
 | 校园公告栏、更新图与手机返回 | `node release/updates.cjs` → `npm run test:bulletin` → `npm run test:pocket` | 从两座校门及手机打开，验证筛选、草稿、署名和三种存图方式。发布预览再运行 `npm run test:pages` 和 `npm run test:mobile`，确认读完回到设置。 |
 | 文件与离线保护 | `npm run test:imports` → `npm run test:transfer` → `npm run test:admission` → `npm run test:worker` | 查过大图片、异常角色包、存储受限、临时校牌与断网重开。保持旧自动更新入口可用。 |
+| 快捷布局、地图与画质 | `npm run build` → `npm run test:experience` | 键鼠和触屏、默认入口和快捷键、地图平移缩放与定位、自动档与手选、嵌入和独立页面全屏、系统拒绝后的提示。用 `node verify-fullscreen.cjs --webkit` 另测 WebKit。 |
 | 校园手机、资料馆、跨校骑行 | `npm run build` → `npm run roles` → `npm run test:pocket` → `node release/test.cjs` → `node verify-controls.cjs real` | 试键鼠与触屏、系统减弱动态效果下的默认动画和手选开关、机身侧面和半开边界、两程校门、取消与跳过、四种信箱入口、切换布局后刷新、资料页返回、离线提示。旧入口测试用虚构校牌和原界面，检查新默认布局时给 `people/fixture.cjs` 传 `{classic:false}`。在独立预览目录验证移动端时可把 `DAYU_TEST_DOCS` 设为含 `index.html`、`play.html` 的绝对路径，依次运行 `node release/online-test.cjs`、`node release/mobile-test.cjs`、`node release/switch-test.cjs`、`node release/near-test.cjs`、`node verify-return.cjs`。 |
 | 室内灯光、阅览室、小亭 | `npm run test:roomlight` → `node verify-aisles.cjs` → `node volume.cjs` → `node verify-garden.cjs` → `node verify-levels.cjs all` | 两校昼夜、人物跨门、阅览室的门和路线、萤竹楼各层小平台玻璃与天桥北口、小亭前通行、樟树下的桌凳。改了外观还要生成对应视点图。 |
 | 选项与按钮文字 | `npm run build:all` → `npm run postcards -- --web --no-print` → `npm run test:labels` | 覆盖漫游、校牌、相机、房间图、校友共建和影像页。新增剧情选项要进入对应分支，看字是否被裁掉、遮住。 |
-| 访客捏脸、同游与固定合影 | `npm run build` → `npm run test:meet` | 用两端的测试角色验证外形同步、邀请和各自存图。默认用本机配对，`test:meet-online` 才测试公网邀请。改同网程序时按[联机说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#一起逛校园与书写)另测局域网。 |
+| 访客捏脸、同游与固定合影 | `npm run build` → `npm run test:meet` → `node meet/test-seats.cjs` | 用两端的测试角色验证外形同步、邀请和各自存图。默认用本机配对，`test:meet-online` 才测试公网邀请。改同网程序时按[联机说明](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#一起逛校园与书写)另测局域网。 |
 | 共写与传纸条 | `npm run build` → `node meet/print-map.cjs --check` → `npm run test:writing` → `npm run test:chalk` → `npm run test:pass` | 本机字迹跨刷新保留，房间退出、冲突与合并分开试。纪念图检查两校位置与相框。 |
 | 手机保存 | `npm run test:save` → `npm run test:transfer` → `node meet/web.cjs` → `node meet/web.cjs --lite` | 有 Playwright WebKit 时再跑 `npm run test:save -- --webkit`。取图跨浏览器可运行 `node photo-transfer/test.cjs webkit`，也可换为 firefox 或 msedge。横竖屏互转后检查按钮位置、取消分享、直接下载和文件内容。真机确认长按菜单和系统相册。 |
-| 拍照、录像与投稿 | `npm run build` → `npm run community` → `npm run test:aerial` → `npm run test:camera` → `npm run test:slips` → `npm run test:moderation` | 试专业和简单模式、录制、[首帧延迟和缺失](https://github.com/DayuCampus/dayu-campus/blob/main/source/camera/test-slow.cjs)、图库批量下载、天气恢复、来信存图和纯风景回看。只用测试数据。 |
+| 拍照、录像与投稿 | `npm run build` → `npm run community` → `npm run test:aerial` → `npm run test:camera` → `node camera/test-handheld.cjs` → `npm run test:slips` → `npm run test:moderation` | 试专业和简单模式、录制、[首帧延迟和缺失](https://github.com/DayuCampus/dayu-campus/blob/main/source/camera/test-slow.cjs)、图库批量下载、天气恢复、来信存图和纯风景回看。只用测试数据。 |
 | 回忆与加载插画 | `npm run build` → `npm run community` → `npm run postcards` → `npm run test:keepsakes` → `npm run test:postcards` → `npm run test:community` | 先用当前版本的网页入口测试，若变更签收入口，维护者生成新版后再测一次。核对原文、署名、旧链接、换行和黑白打印。修改资源模型时先按[素材说明](https://github.com/DayuCampus/dayu-campus/blob/main/source/resources/README.md)更新模型。 |
 | 主线同步和共创入口 | `node test-mainline.cjs` → `node test-cooperate.cjs` | 用临时仓库演练多人和多设备，核对终端开工提示指向最新主线的本节。网页切换任务后须能回到原分支。 |
 
@@ -598,7 +617,7 @@ git diff --stat c3036ac f8ed15d
 5. 新站确认可用后才启用旧网址跳转。旧地址仅指向已核实的项目站点，逐页保留路径、查询参数与锚点。验证老二维码、书签、缓存入口、已分享的房间号和影片视点。保留旧站所需的非网页资源和第三方授权。校牌和照片按浏览器来源隔离，换域名后可能需要重新签收，不把资料放在网址里传递。
 6. 在原地址与新地址对照同一份协作协议。组织主页、兼容站和项目仓库有各自用途，所有源码 PR 都回到编号 `1513808898` 的 `main`。迁移未完成时记录实际停点，避免重复转移或向错误的仓库授权。
 
-页面兼容由[旧站生成工具](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/legacy.cjs)处理。新增网页时，明确它有无旧址，并同步补充[兼容测试](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/test-legacy.cjs)。`save/index.html`、`print/scenery.html` 和按机位生成的随信相纸仅在主站提供。旧站保留原有三份公开信箱清单。参见[迁移与旧网址维护步骤](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#迁移组织和保留旧网址)。本地验证命令为 `node source/release/test-legacy.cjs`。安装依赖后即可运行，无需上传文件或提供发布密钥。
+页面兼容由[旧站生成工具](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/legacy.cjs)处理。新增网页时，明确它有无旧址，并同步补充[兼容测试](https://github.com/DayuCampus/dayu-campus/blob/main/source/release/test-legacy.cjs)。`save/index.html`、`print/scenery.html` 和按机位生成的随信相纸仅在主站提供。旧站保留原有三份公开信箱清单。参见[迁移与旧网址维护步骤](https://github.com/DayuCampus/dayu-campus/blob/main/PUBLISH.md#迁移组织和保留旧网址)。本地验证命令为 `node source/release/test-legacy.cjs`，提交前加上 `--staged` 可检查暂存区里的发布文件清单。安装依赖后即可运行，无需上传文件或提供发布密钥。
 
 参阅 GitHub 的[仓库转移规则](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository)、[组织仓库角色](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)和[用户站与项目站](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)。
 
